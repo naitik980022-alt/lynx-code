@@ -275,9 +275,11 @@ LYNX.runAgent = async function(opts){
     }
 
     /* ----- Real provider loop ----- */
-    const base = settings.baseUrl.replace(/\/+$/,"");
+    const nimProxy = settings.sharedNim && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const nimProxyUrl = settings.sharedNim && settings.nimProxyUrl ? settings.nimProxyUrl : "";
+    const base = (nimProxyUrl || (nimProxy ? (location.origin + "/api/nim") : settings.baseUrl)).replace(/\/+$/,"");
     const headers = { "Content-Type":"application/json" };
-    if(settings.apiKey) headers["Authorization"] = "Bearer "+settings.apiKey;
+    if(!nimProxy && !nimProxyUrl && settings.apiKey) headers["Authorization"] = "Bearer "+settings.apiKey;
     if(settings.extraHeaders){ try{ Object.assign(headers, JSON.parse(settings.extraHeaders)); }catch(e){} }
     const messages = [{role:"system", content: SYSTEM_PROMPT + (mode==="plan" ? "\nMODE: PLAN — read-only. Do not write, edit, delete or run mutating commands. End with a concrete plan." : "\nMODE: BUILD — execute the task end-to-end with tools, then summarize.")}, ...history, {role:"user", content: prompt}];
     const tools = mode==="plan" ? LYNX.TOOLS.filter(t=>READ_ONLY.has(t.function.name)) : LYNX.TOOLS;
@@ -286,7 +288,7 @@ LYNX.runAgent = async function(opts){
       emit({type:"thought", text:"Step "+(step+1)+"/"+maxSteps+" — asking "+settings.model+"…"});
       const init = { method:"POST", headers, signal, body: JSON.stringify({ model:settings.model, messages, tools, tool_choice:"auto", temperature: settings.temperature!=null?settings.temperature:0.2 }) };
       let res = await fetch(base+"/chat/completions", init);
-      if((res.status===402 || res.status===429) && !(signal && signal.aborted)){
+      if((res.status===402 || res.status===429 || res.status===503) && !(signal && signal.aborted)){
         const errText = await res.clone().text().catch(()=>"");
         const m = errText.match(/Retry after (\d+)s/i);
         const waitS = m ? Math.min(60, parseInt(m[1],10) + 2) : 20;
