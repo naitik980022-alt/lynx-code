@@ -704,7 +704,7 @@ function init(){
   // editor
   const ta=$("#editor");
   ta.addEventListener("input",()=>{
-    if(ta.dataset.path){ dirty.add(ta.dataset.path); renderTabs(); const c=ta.value; $("#hlCode").innerHTML=highlight(c); const n=c.split("\n").length; $("#lineNums").innerHTML=Array.from({length:n},(_,i)=>"<span>"+(i+1)+"</span>").join(""); $("#filePath").textContent=ta.dataset.path+"  ·  "+n+" lines"; syncScroll(); }
+    if(ta.dataset.path){ dirty.add(ta.dataset.path); renderTabs(); updateStatus(); const c=ta.value; $("#hlCode").innerHTML=highlight(c); const n=c.split("\n").length; $("#lineNums").innerHTML=Array.from({length:n},(_,i)=>"<span>"+(i+1)+"</span>").join(""); $("#filePath").textContent=ta.dataset.path+"  ·  "+n+" lines"; syncScroll(); }
   });
   ta.addEventListener("scroll", syncScroll);
   ta.addEventListener("keydown",(e)=>{
@@ -767,7 +767,8 @@ function init(){
   $("#projectNameInput").addEventListener("change",e=>{ projectName=e.target.value.trim()||"my-project"; saveProject(); $("#wsProjectName").textContent=projectName; });
   // global keys (workspace)
   document.addEventListener("keydown",(e)=>{
-    if(!document.querySelector("#view-app.active")) return;
+    const appView=document.querySelector("#view-app");
+    if(!appView || appView.hidden) return;
     const mod=e.metaKey||e.ctrlKey;
     if(mod&&e.key.toLowerCase()==="k"){ e.preventDefault(); openPalette(""); }
     else if(mod&&e.key.toLowerCase()==="p"){ e.preventDefault(); openPalette(""); }
