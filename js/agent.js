@@ -276,7 +276,9 @@ LYNX.runAgent = async function(opts){
 
     /* ----- Real provider loop ----- */
     const nimProxy = settings.sharedNim && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    const nimProxyUrl = settings.sharedNim && settings.nimProxyUrl ? settings.nimProxyUrl : "";
+    // Fallback to the hosted worker for connections saved before proxyUrl existed (stale settings)
+    const NIM_WORKER_URL = "https://lynx-nim-proxy.lynxcodeproxy.workers.dev/v1";
+    const nimProxyUrl = settings.sharedNim ? (settings.nimProxyUrl || NIM_WORKER_URL) : "";
     const base = (nimProxyUrl || (nimProxy ? (location.origin + "/api/nim") : settings.baseUrl)).replace(/\/+$/,"");
     const headers = { "Content-Type":"application/json" };
     if(!nimProxy && !nimProxyUrl && settings.apiKey) headers["Authorization"] = "Bearer "+settings.apiKey;
@@ -327,7 +329,7 @@ LYNX.runAgent = async function(opts){
     emit({type:"done"});
   }catch(err){
     if(err && err.name==="AbortError" || (err&&err.message==="aborted")){ emit({type:"text", text:"■ Stopped by user."}); emit({type:"done", aborted:true}); return; }
-    emit({type:"error", message: err.message});
+    emit({type:"error", message: err.message + (/Failed to fetch/i.test(err.message||"") && settings.sharedNim ? "\n\nThis looks like a stale direct-to-NVIDIA connection (CORS). Hard-refresh (Cmd+Shift+R), then reconnect NVIDIA NIM in Providers — it now routes via the Lynx proxy worker automatically." : "")});
     emit({type:"done", error:true});
   }
 };
