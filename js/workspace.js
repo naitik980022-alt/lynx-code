@@ -515,7 +515,7 @@ function renderProviders(q){
   const list=$("#provList"); if(!list) return;
   q=(q||"").toLowerCase();
   const all=LYNX.providers.filter(p=>!q||p.name.toLowerCase().includes(q)||p.id.includes(q));
-  list.innerHTML = all.slice(0,120).map(p=>{
+  list.innerHTML = all.map(p=>{
     const logoSrc = p.id === "lynx-local" ? "assets/lynx-icon.svg" : "assets/providers/" + p.id + ".png";
     const freeTag = p.free ? ' <span class="free-badge">FREE · NO KEY</span>' : (p.local ? ' <span class="free-badge">OPEN WEIGHTS · IN-BROWSER</span>' : "");
     const avatar = p.extended
@@ -523,7 +523,7 @@ function renderProviders(q){
       : '<span class="prov-avatar has-logo"><span class="prov-init">'+esc(initials(p.name))+'</span><img class="prov-logo" src="'+logoSrc+'" alt="'+esc(p.name)+' logo" loading="lazy" onerror="this.remove()"></span>';
     return '<button class="prov-row'+(selectedProvider&&selectedProvider.id===p.id?" sel":"")+'" data-id="'+p.id+'">'+avatar+'<span class="prov-meta"><strong>'+esc(p.name)+freeTag+'</strong><small>'+(p.models&&p.models.length?p.models.length+" featured models · "+esc(p.baseUrl||"runs locally, weights download once"):"Directory provider · bring your endpoint")+'</small></span><span class="prov-arrow">→</span></button>';
   }).join("") || '<p class="mut" style="padding:16px">No providers match. Use Custom endpoint below — any OpenAI-compatible URL works.</p>';
-  if(q && all.length>120) list.innerHTML+='<p class="mut" style="padding:10px 16px">Showing first 120 of '+all.length+' — refine your search.</p>';
+  if(all.length>0) list.innerHTML+='<p class="mut" style="padding:10px 16px">Showing all '+all.length+' providers — use search to filter.</p>';
   $$(".prov-row",list).forEach(b=>b.onclick=()=>selectProvider(b.dataset.id));
 }
 function initials(n){ return n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase(); }
