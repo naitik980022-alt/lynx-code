@@ -48,7 +48,7 @@ python3 -m http.server 8000
   `web_search`, `web_fetch`.
   - **Free, no key**: Pollinations endpoint (open-weight models) or Lynx Local
     (SmolLM2/Qwen running in-browser via Transformers.js).
-  - **Real mode**: connect any of 250 providers in the directory, any OpenAI-compatible
+  - **Real mode**: connect any of 251 providers in the directory, any OpenAI-compatible
     endpoint, or local Ollama/LM Studio/vLLM/LiteLLM. Keys stay in your browser.
   - Build/Plan modes with permission diffs (allow once / always / deny).
 - **Docs (`#/docs/...`)** — getting started, agent loop, permissions, providers,
@@ -79,7 +79,7 @@ Checksums: `dist/SHA256SUMS`.
 lynx serve --open                 # serve the workspace at http://127.0.0.1:4173/#/app
 lynx init my-site --template landing
 lynx export ./my-site --zip my-site.zip
-lynx providers                    # 250-provider directory
+lynx providers                    # 251-provider directory
 lynx doctor                       # diagnose install
 ```
 
