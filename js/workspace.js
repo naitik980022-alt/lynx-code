@@ -535,9 +535,9 @@ function syncProviderFormState(){
     if(base) base.value="";
     [api,base,hdr,test].forEach(el=>{ if(el) el.disabled=true; });
     if(note){ note.style.display=""; note.textContent="No API key needed — this open-weight model runs entirely in your browser (WebGPU/WASM). The first prompt downloads the weights once (~100–400 MB, then cached). Nothing leaves your machine."; }
-  } else if(selectedProvider.sharedKey){
+  } else if(selectedProvider.sharedKey !== undefined){
     if(base) base.disabled=false;
-    if(note){ note.style.display=""; note.textContent="Free via Lynx — a shared NVIDIA key is applied automatically, no API key needed. (Paste your own key above to use your own quota instead.)"; }
+    if(note){ note.style.display=""; note.textContent="Free via Lynx — requests route through Lynx's NVIDIA proxy, no API key needed. (Paste your own key above to use your own quota instead.)"; }
   } else if(selectedProvider.free){
     if(note){ note.style.display=""; note.textContent="Free endpoint — no API key required. (An optional Pollinations key raises rate limits; paste one above if you have it.)"; }
   } else if(note){ note.style.display="none"; }
@@ -579,15 +579,15 @@ async function connectProvider(){
     pushMsg({role:"thought", text:"Connected to Lynx Local (open weights in your browser) · "+m+". First prompt downloads the model once (~100–400 MB depending on model), then it runs fully offline."});
     return;
   }
-  // NVIDIA NIM shared-key provider: no key needed (shared key applied automatically)
-  if(selectedProvider && selectedProvider.sharedKey){
+  // NVIDIA NIM shared provider: no key needed (shared key via worker proxy / embedded fallback)
+  if(selectedProvider && selectedProvider.sharedKey !== undefined){
     const m = model || (selectedProvider.models && selectedProvider.models[0]);
     if(!m){ toast("Pick a model first"); return; }
     Object.assign(settings,{localModel:false, freeProvider:true, sharedNim:true, nimProxyUrl:selectedProvider.proxyUrl||"", providerName:name, baseUrl:selectedProvider.baseUrl, apiKey:apiKey || selectedProvider.sharedKey, model:m, extraHeaders:""});
     saveSettings(); autoAllow=false; updateProviderUI();
     closeModal("#providersModal");
     toast("NVIDIA NIM connected — free via Lynx, no key needed");
-    pushMsg({role:"thought", text:"Connected to NVIDIA NIM (shared free key) · "+m+". Free NIM endpoints are queue-limited (Kimi K3.1 Pro is often overloaded; Mistral/MiniMax/Laguna are steadier). On Desktop/CLI the local server proxies requests; on the web, direct calls may be CORS-blocked by NVIDIA."});
+    pushMsg({role:"thought", text:"Connected to NVIDIA NIM (free via Lynx proxy) · "+m+". Free NIM endpoints are queue-limited (Kimi K3.1 Pro is often overloaded; Mistral/MiniMax/Laguna are steadier)."});
     return;
   }
   if(!baseUrl||!model){ toast("Base URL and model are required"); return; }
