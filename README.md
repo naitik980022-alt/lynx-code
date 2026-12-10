@@ -1,0 +1,86 @@
+# Lynx Code
+
+A fully functional AI coding-agent website that runs in the browser — landing page, product page,
+docs, examples, and a working workspace with an OpenCode-style agent loop. Free forever — no tiers, no paywall.
+
+## Run it
+
+Static site, no build step. Either open `index.html` directly, or serve it:
+
+```sh
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+## What's inside
+
+- **Landing page** — Antigravity-inspired hero, product surfaces (App / CLI / IDE / SDK),
+  agent-loop section, builder tabs, comparison vs Antigravity/Claude Code/OpenCode,
+  examples, blog, FAQ, newsletter.
+- **Workspace (`#/app`)** — file tree, editor with syntax highlighting, simulated terminal,
+  live HTML preview, sessions, slash commands, ⌘K palette, ⌘P quick-open.
+  - Import: drag & drop folders/zips, file picker, `.lynx.json`.
+  - Export: `.zip` (real ZIP writer) or `.lynx.json`.
+  - Projects persist in your browser's localStorage.
+  - **Web search**: keyless sources (DuckDuckGo/Wikipedia/GitHub) plus `web_search`/`web_fetch`
+    agent tools, or an optional Tavily/Brave key in Settings.
+- **Agent** — OpenCode core loop (observe → plan → act → verify) as real tool calls:
+  `list_files`, `read_file`, `write_file`, `edit_file`, `grep_files`, `run_shell`, `delete_file`,
+  `web_search`, `web_fetch`.
+  - **Free, no key**: Pollinations endpoint (open-weight models) or Lynx Local
+    (SmolLM2/Qwen running in-browser via Transformers.js).
+  - **Real mode**: connect any of 250 providers in the directory, any OpenAI-compatible
+    endpoint, or local Ollama/LM Studio/vLLM/LiteLLM. Keys stay in your browser.
+  - Build/Plan modes with permission diffs (allow once / always / deny).
+- **Docs (`#/docs/...`)** — getting started, agent loop, permissions, providers,
+  web search & no-key models, custom endpoints, local models, `lynx.json`, MCP,
+  troubleshooting, security.
+- **Examples (`#/examples`)** — landing page, todo, snake, dashboard, React+Vite,
+  Node API, FastAPI — each opens in the workspace with a ready prompt.
+
+## Installers & CLI (real, built in `dist/`)
+
+Rebuild anytime with `bash packaging/build-all.sh` (needs Ruby + macOS `hdiutil`/`pkgbuild` for the .dmg/.pkg).
+
+| Platform | Artifact | Install |
+|---|---|---|
+| macOS | `dist/macos/LynxCode.dmg` | Open, drag `LynxCode.app` to Applications (ad-hoc signed; right-click → Open if Gatekeeper asks) |
+| macOS | `dist/macos/LynxCode.pkg` | Installer: app + `/usr/local/bin/lynx` CLI |
+| Windows | `dist/windows/LynxCode-Windows.zip` | Unzip → `powershell -ExecutionPolicy Bypass -File .\Install-Lynx.ps1` (adds `lynx` to PATH + Start Menu) |
+| Linux | `dist/linux/lynx-code_2.0.0_all.deb` | `sudo dpkg -i lynx-code_2.0.0_all.deb` |
+| Linux | `dist/linux/lynx-code-linux-2.0.0.tar.gz` | `./install.sh` |
+
+Checksums: `dist/SHA256SUMS`.
+
+### The `lynx` CLI
+
+```sh
+lynx serve --open                 # serve the workspace at http://127.0.0.1:4173/#/app
+lynx init my-site --template landing
+lynx export ./my-site --zip my-site.zip
+lynx providers                    # 250-provider directory
+lynx doctor                       # diagnose install
+```
+
+- macOS/Linux CLI: `cli/lynx.rb` — stdlib-only Ruby ≥ 2.6 (no gems).
+- Windows CLI: `windows/lynx.ps1` + `lynx.cmd` — PowerShell 5.1+, `HttpListener`-based server.
+- `cli/templates.json` is generated from the site's own `js/data.js` via
+  `packaging/gen-templates.jxa` (JavaScriptCore), so CLI templates always match the web ones.
+
+## Structure
+
+```
+index.html          all views (home / product / examples / docs / app)
+css/style.css       site design system (strict black & white)
+css/workspace.css   workspace UI
+js/data.js          providers (250), templates, examples, blog
+js/vfs.js           virtual filesystem, ZIP read/write, terminal, preview bundler
+js/agent.js         agent core loop (provider + in-browser local model)
+js/workspace.js     workspace UI logic
+js/main.js          router + landing interactions
+cli/lynx.rb         real CLI (serve/init/export) · cli/templates.json generated
+windows/            PowerShell CLI + Install/Uninstall-Lynx.ps1
+packaging/          build-all.sh, gen-templates.jxa, make-deb.rb, make-icon.rb, launcher, Info.plist
+dist/               built installers (.dmg/.pkg/.deb/.tar.gz/.zip) + SHA256SUMS
+assets/             logo (icon/mark/favicon), provider & brand logos
+```
