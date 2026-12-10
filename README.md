@@ -63,13 +63,15 @@ Rebuild anytime with `bash packaging/build-all.sh` (needs Ruby + macOS `hdiutil`
 
 | Platform | Artifact | Install |
 |---|---|---|
-| macOS | `dist/macos/LynxCode.dmg` | Open, drag `LynxCode.app` to Applications (ad-hoc signed; right-click → Open if Gatekeeper asks) |
+| macOS | `dist/macos/LynxCode.dmg` | Open, drag `LynxCode.app` to Applications (ad-hoc signed — see Gatekeeper note below) |
 | macOS | `dist/macos/LynxCode.pkg` | Installer: app + `/usr/local/bin/lynx` CLI |
 | Windows | `dist/windows/LynxCode-Windows.zip` | Unzip → `powershell -ExecutionPolicy Bypass -File .\Install-Lynx.ps1` (adds `lynx` to PATH + Start Menu) |
 | Linux | `dist/linux/lynx-code_2.0.0_all.deb` | `sudo dpkg -i lynx-code_2.0.0_all.deb` |
 | Linux | `dist/linux/lynx-code-linux-2.0.0.tar.gz` | `./install.sh` |
 
 Checksums: `dist/SHA256SUMS`.
+
+> **macOS Gatekeeper:** builds are ad-hoc signed (`codesign` verified in the build), not Apple-notarized — notarization requires a paid Apple Developer ID. If macOS says *"Apple could not verify… free of malware"* on first launch: double-click the DMG's included **`Fix Gatekeeper.command`**, or run `xattr -dr com.apple.quarantine /Applications/LynxCode.app`, or use **System Settings → Privacy & Security → Open Anyway**. It opens normally after that first launch. (Enrolling in the Apple Developer Program and notarizing in `build-all.sh` removes the warning entirely.)
 
 ### The `lynx` CLI
 
