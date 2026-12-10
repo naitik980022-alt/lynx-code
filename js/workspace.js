@@ -11,7 +11,7 @@ let sessions=[], activeSessionId=null, openTabs=[], activeFile=null;
 let expanded=new Set([""]), layout="chat", previewOpen=false, previewEntry="index.html", termHist=[], termHistIdx=-1;
 let dirty=new Set(); let permState=null; let autoAllow=false;
 let promptModalCb=null;
-const settings = Object.assign({providerName:"", baseUrl:"", apiKey:"", model:"", permission:"ask", maxSteps:12, temperature:0.2, extraHeaders:"", webSearchKey:"", webProvider:"auto", localModel:false, freeProvider:false}, LS.get("lynx.ws.settings.v1", {}));
+const settings = Object.assign({providerName:"", baseUrl:"", apiKey:"", model:"", permission:"ask", maxSteps:12, temperature:0.2, extraHeaders:"", webSearchKey:"", webProvider:"auto", localModel:false, freeProvider:false, sharedNim:false}, LS.get("lynx.ws.settings.v1", {}));
 delete settings.demo; // legacy flag from older builds — demo agent removed
 let projectName = LS.get("lynx.ws.projectName.v1", "my-project");
 
@@ -535,6 +535,9 @@ function syncProviderFormState(){
     if(base) base.value="";
     [api,base,hdr,test].forEach(el=>{ if(el) el.disabled=true; });
     if(note){ note.style.display=""; note.textContent="No API key needed — this open-weight model runs entirely in your browser (WebGPU/WASM). The first prompt downloads the weights once (~100–400 MB, then cached). Nothing leaves your machine."; }
+  } else if(selectedProvider.sharedKey){
+    if(base) base.disabled=false;
+    if(note){ note.style.display=""; note.textContent="Free via Lynx — a shared NVIDIA key is applied automatically, no API key needed. (Paste your own key above to use your own quota instead.)"; }
   } else if(selectedProvider.free){
     if(note){ note.style.display=""; note.textContent="Free endpoint — no API key required. (An optional Pollinations key raises rate limits; paste one above if you have it.)"; }
   } else if(note){ note.style.display="none"; }
@@ -576,19 +579,30 @@ async function connectProvider(){
     pushMsg({role:"thought", text:"Connected to Lynx Local (open weights in your browser) · "+m+". First prompt downloads the model once (~100–400 MB depending on model), then it runs fully offline."});
     return;
   }
+  // NVIDIA NIM shared-key provider: no key needed (shared key applied automatically)
+  if(selectedProvider && selectedProvider.sharedKey){
+    const m = model || (selectedProvider.models && selectedProvider.models[0]);
+    if(!m){ toast("Pick a model first"); return; }
+    Object.assign(settings,{localModel:false, freeProvider:true, sharedNim:true, nimProxyUrl:selectedProvider.proxyUrl||"", providerName:name, baseUrl:selectedProvider.baseUrl, apiKey:apiKey || selectedProvider.sharedKey, model:m, extraHeaders:""});
+    saveSettings(); autoAllow=false; updateProviderUI();
+    closeModal("#providersModal");
+    toast("NVIDIA NIM connected — free via Lynx, no key needed");
+    pushMsg({role:"thought", text:"Connected to NVIDIA NIM (shared free key) · "+m+". Free NIM endpoints are queue-limited (Kimi K3.1 Pro is often overloaded; Mistral/MiniMax/Laguna are steadier). On Desktop/CLI the local server proxies requests; on the web, direct calls may be CORS-blocked by NVIDIA."});
+    return;
+  }
   if(!baseUrl||!model){ toast("Base URL and model are required"); return; }
   const out=$("#provTestOut"); out.textContent="Connecting…";
   const test=await LYNX.testProvider({baseUrl,apiKey,extraHeaders:headers});
   out.textContent=(test.ok?"✓ ":"⚠ ")+test.detail;
   // Save regardless if user proceeds — test may fail on CORS but endpoint may be fine server-side; warn only.
-  Object.assign(settings,{localModel:false,freeProvider:!!(selectedProvider&&selectedProvider.free),providerName:name,baseUrl,apiKey,model,extraHeaders:headers});
+  Object.assign(settings,{localModel:false,sharedNim:false,freeProvider:!!(selectedProvider&&selectedProvider.free),providerName:name,baseUrl,apiKey,model,extraHeaders:headers});
   saveSettings(); autoAllow=false; updateProviderUI();
   toast(test.ok?"Connected to "+name:"Saved "+name+" (endpoint test had an issue — see modal)");
   if(document.querySelector("#welcomeConnect")) renderTranscript();
   setTimeout(()=>{ closeModal("#providersModal"); pushMsg({role:"thought", text:"Connected to "+name+" · "+model+". Send a prompt to run the real agent loop."}); }, test.ok?500:1600);
 }
 function disconnectProvider(){
-  Object.assign(settings,{localModel:false,freeProvider:false,providerName:"",baseUrl:"",apiKey:"",model:""});
+  Object.assign(settings,{localModel:false,sharedNim:false,nimProxyUrl:"",freeProvider:false,providerName:"",baseUrl:"",apiKey:"",model:""});
   saveSettings(); updateProviderUI(); renderTranscript(); closeModal("#providersModal"); toast("Disconnected — no model connected");
 }
 
