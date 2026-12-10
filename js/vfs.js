@@ -110,13 +110,13 @@ LYNX.zipStore = function(filesObj){
     const nameBytes = enc.encode(name); const data = enc.encode(content); const crc = crc32(data);
     const header = new DataView(new ArrayBuffer(30));
     header.setUint32(0,0x04034b50,true); header.setUint16(4,20,true); header.setUint16(6,0x0800,true);
-    header.setUint16(8,0,true); header.setUint16(10,0,true); header.setUint16(12,0,true);
+    header.setUint16(8,0,true); header.setUint16(10,0,true); header.setUint16(12,33,true);
     header.setUint32(14,crc,true); header.setUint32(18,data.length,true); header.setUint32(22,data.length,true);
     header.setUint16(26,nameBytes.length,true); header.setUint16(28,0,true);
     push(new Uint8Array(header.buffer)); push(nameBytes); push(data);
     const cen = new DataView(new ArrayBuffer(46));
     cen.setUint32(0,0x02014b50,true); cen.setUint16(4,20,true); cen.setUint16(6,20,true); cen.setUint16(8,0x0800,true);
-    cen.setUint16(10,0,true); cen.setUint16(12,0,true); cen.setUint16(14,0,true);
+    cen.setUint16(10,0,true); cen.setUint16(12,0,true); cen.setUint16(14,33,true);
     cen.setUint32(16,crc,true); cen.setUint32(20,data.length,true); cen.setUint32(24,data.length,true);
     cen.setUint16(28,nameBytes.length,true); cen.setUint32(42,offset - (30+nameBytes.length+data.length),true);
     central.push(new Uint8Array(cen.buffer), nameBytes);
