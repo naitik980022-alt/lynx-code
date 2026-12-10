@@ -1,4 +1,23 @@
-# Lynx Code
+<p align="center">
+  <img src="assets/lynx-icon.svg" width="112" height="112" alt="Lynx Code logo">
+</p>
+
+<h1 align="center">Lynx Code</h1>
+
+<p align="center">
+  <strong>Experience liftoff with the next-gen agent platform.</strong><br>
+  The fully functional AI coding agent that runs in your browser — free forever, no paywall.
+</p>
+
+<p align="center">
+  <a href="https://naitik980022-alt.github.io/lynx-code/"><img alt="Live site" src="https://img.shields.io/badge/🌐_Live_site-lynx--code-black?style=for-the-badge"></a>
+  <a href="https://naitik980022-alt.github.io/lynx-code/#/app"><img alt="Open web app" src="https://img.shields.io/badge/Open_web_app-0a0a0a?style=for-the-badge"></a>
+  <a href="dist/macos/LynxCode.dmg"><img alt="Download for macOS" src="https://img.shields.io/badge/macOS-.dmg-0a0a0a?style=for-the-badge"></a>
+  <a href="dist/windows/LynxCode-Windows.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-.zip-0a0a0a?style=for-the-badge"></a>
+  <a href="dist/linux/lynx-code_2.0.0_all.deb"><img alt="Download for Linux" src="https://img.shields.io/badge/Linux-.deb-0a0a0a?style=for-the-badge"></a>
+</p>
+
+---
 
 A fully functional AI coding-agent website that runs in the browser — landing page, product page,
 docs, examples, and a working workspace with an OpenCode-style agent loop. Free forever — no tiers, no paywall.
