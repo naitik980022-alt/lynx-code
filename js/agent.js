@@ -290,7 +290,7 @@ LYNX.runAgent = async function(opts){
       emit({type:"thought", text:"Step "+(step+1)+"/"+maxSteps+" — asking "+settings.model+"…"});
       const init = { method:"POST", headers, signal, body: JSON.stringify({ model:settings.model, messages, tools, tool_choice:"auto", temperature: settings.temperature!=null?settings.temperature:0.2 }) };
       let res = await fetch(base+"/chat/completions", init);
-      if((res.status===402 || res.status===429 || res.status===503) && !(signal && signal.aborted)){
+      if((res.status===402 || res.status===429 || res.status===502 || res.status===503 || res.status===504 || res.status===524) && !(signal && signal.aborted)){
         const errText = await res.clone().text().catch(()=>"");
         const m = errText.match(/Retry after (\d+)s/i);
         const waitS = m ? Math.min(60, parseInt(m[1],10) + 2) : 20;
