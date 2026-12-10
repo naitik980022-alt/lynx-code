@@ -13,6 +13,9 @@
 #projectNameInput:hover{background:var(--soft)}
 .ws-home-link{font-size:12px;font-weight:600;color:var(--mut);text-decoration:none;flex:none}
 .ws-home-link:hover{color:var(--ink)}
+.ws-collapse-btn{background:none;border:1px solid var(--line);width:28px;height:28px;border-radius:8px;font-size:15px;line-height:1;flex:none;color:var(--mut)}
+.ws-collapse-btn:hover{border-color:#0a0a0a;color:var(--ink)}
+@media (min-width:1021px){body.ws-collapsed .ws-sidebar{display:none}}
 .ws-new-session{margin:4px 14px 12px}
 .session-list{padding:0 10px 12px;display:grid;gap:2px;max-height:210px;overflow-y:auto;border-bottom:1px solid var(--soft2)}
 .session-item{display:flex;align-items:center;border-radius:10px}
@@ -48,7 +51,7 @@
 .provider-status .dot{width:8px;height:8px;border-radius:50%;background:#0a0a0a;flex:none;animation:pulse 2.4s infinite}
 .ws-icon-btn{background:none;border:1px solid var(--line);width:34px;height:34px;border-radius:10px;font-size:15px;display:grid;place-items:center;flex:none}
 .ws-icon-btn:hover{border-color:#0a0a0a}
-.only-mobile{display:none}
+.only-mobile{display:grid}
 
 /* main + topbar */
 .ws-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff}
