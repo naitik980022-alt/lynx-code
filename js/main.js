@@ -25,6 +25,7 @@ function parseRoute(){
 }
 function applyRoute(scrollTop=true){
   const r=parseRoute();
+  if(window.LYNX_PACKAGED && r.view!=="app"){ location.hash="#/app"; return; }
   const wasApp=currentView==="app";
   $$(".view").forEach(v=>{ v.hidden = v.dataset.view!==r.view; });
   if(r.view!=="app" && wasApp && window.LYNX && LYNX.ws) LYNX.ws.leave();
@@ -217,6 +218,7 @@ function renderDocLogos(){
   g.innerHTML=LYNX.providers.filter(p=>!p.extended).map(p=>'<span class="doc-logo-tile"><img src="'+(p.id==="lynx-local"?"assets/lynx-icon.svg":"assets/providers/"+p.id+".png")+'" alt="'+esc(p.name)+' logo" loading="lazy" onerror="this.parentNode.classList.add(\'no-logo\')"><small>'+esc(p.name)+'</small></span>').join("");
 }
 function boot(){
+  if(window.LYNX_PACKAGED) document.body.classList.add("packaged");
   renderMarquee(); renderExamples(); renderBlog(); renderDocsNav(); renderDocLogos();
   showLoop("observe"); showBuilder("fullstack");
   showDemo(0); startDemoCycle();
