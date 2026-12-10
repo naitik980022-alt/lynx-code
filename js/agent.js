@@ -187,6 +187,41 @@ function extractToolJson(text){
   }
   return null;
 }
+/* Parse an OpenAI-style SSE stream (delta content + fragmented tool_calls) into a message. */
+async function readStreamedMessage(res){
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "", content = "";
+  const toolsByIndex = {};
+  const handleLine = (line) => {
+    line = line.trim();
+    if (!line || line === "data: [DONE]" || !line.startsWith("data:")) return;
+    let j; try { j = JSON.parse(line.slice(5).trim()); } catch (e) { return; }
+    const ch = (j.choices || [])[0]; if (!ch) return;
+    const d = ch.delta || {};
+    if (d.content) content += d.content;
+    if (Array.isArray(d.tool_calls)) d.tool_calls.forEach(tc => {
+      const idx = (tc.index != null ? tc.index : 0);
+      const cur = toolsByIndex[idx] || (toolsByIndex[idx] = { id: "", type: "function", function: { name: "", arguments: "" } });
+      if (tc.id) cur.id = tc.id;
+      if (tc.function) {
+        if (tc.function.name) cur.function.name += tc.function.name;
+        if (tc.function.arguments) cur.function.arguments += tc.function.arguments;
+      }
+    });
+  };
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) { handleLine(buf.slice(0, nl)); buf = buf.slice(nl + 1); }
+  }
+  if (buf.trim()) handleLine(buf);
+  const tool_calls = Object.keys(toolsByIndex).map(Number).sort((a, b) => a - b).map(k => toolsByIndex[k]).filter(t => t.function.name);
+  return { role: "assistant", content: content || null, tool_calls };
+}
+
 LYNX.runLocalAgent = async function(opts){
   const { vfs, shell, settings, history, prompt, mode, signal, onEvent, requestPermission } = opts;
   const emit = onEvent;
@@ -288,7 +323,9 @@ LYNX.runAgent = async function(opts){
     for(let step=0; step<maxSteps; step++){
       if(signal && signal.aborted) throw new Error("aborted");
       emit({type:"thought", text:"Step "+(step+1)+"/"+maxSteps+" — asking "+settings.model+"…"});
-      const init = { method:"POST", headers, signal, body: JSON.stringify({ model:settings.model, messages, tools, tool_choice:"auto", temperature: settings.temperature!=null?settings.temperature:0.2 }) };
+      const payload = { model:settings.model, messages, tools, tool_choice:"auto", temperature: settings.temperature!=null?settings.temperature:0.2 };
+      if(settings.sharedNim){ payload.stream = true; payload.max_tokens = 8192; }
+      const init = { method:"POST", headers, signal, body: JSON.stringify(payload) };
       let res = await fetch(base+"/chat/completions", init);
       if((res.status===402 || res.status===429 || res.status===502 || res.status===503 || res.status===504 || res.status===524) && !(signal && signal.aborted)){
         const errText = await res.clone().text().catch(()=>"");
@@ -299,8 +336,13 @@ LYNX.runAgent = async function(opts){
         res = await fetch(base+"/chat/completions", init);
       }
       if(!res.ok){ const t=await res.text().catch(()=>""); throw new Error("Provider HTTP "+res.status+": "+t.slice(0,400)); }
-      const data = await res.json();
-      const msg = data.choices && data.choices[0] && data.choices[0].message;
+      let msg;
+      if(settings.sharedNim && res.body && res.body.getReader){
+        msg = await readStreamedMessage(res);
+      } else {
+        const data = await res.json();
+        msg = data.choices && data.choices[0] && data.choices[0].message;
+      }
       if(!msg) throw new Error("Empty response from provider");
       messages.push(msg);
       if(msg.content) emit({type:"text", text: msg.content});
