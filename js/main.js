@@ -27,7 +27,7 @@ function applyRoute(scrollTop=true){
   const r=parseRoute();
   if(window.LYNX_PACKAGED && r.view!=="app"){ location.hash="#/app"; return; }
   const wasApp=currentView==="app";
-  $$(".view").forEach(v=>{ v.hidden = v.dataset.view!==r.view; });
+  $$(".view").forEach(v=>{ const on=v.dataset.view===r.view; v.hidden=!on; v.classList.toggle("active",on); });
   if(r.view!=="app" && wasApp && window.LYNX && LYNX.ws) LYNX.ws.leave();
   currentView=r.view;
   $("#mobileMenu").classList.remove("open");
