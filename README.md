@@ -15,6 +15,7 @@
   <a href="dist/macos/LynxCode.dmg"><img alt="Download for macOS" src="https://img.shields.io/badge/macOS-.dmg-0a0a0a?style=for-the-badge"></a>
   <a href="dist/windows/LynxCode-Windows.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-.zip-0a0a0a?style=for-the-badge"></a>
   <a href="dist/linux/lynx-code_2.0.0_all.deb"><img alt="Download for Linux" src="https://img.shields.io/badge/Linux-.deb-0a0a0a?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-black?style=for-the-badge"></a>
 </p>
 
 ---
@@ -87,6 +88,10 @@ lynx doctor                       # diagnose install
 - Windows CLI: `windows/lynx.ps1` + `lynx.cmd` — PowerShell 5.1+, `HttpListener`-based server.
 - `cli/templates.json` is generated from the site's own `js/data.js` via
   `packaging/gen-templates.jxa` (JavaScriptCore), so CLI templates always match the web ones.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Lynx Code is free and open source: fork it, modify it, ship your own build.
 
 ## Structure
 
