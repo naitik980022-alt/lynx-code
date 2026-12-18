@@ -740,6 +740,29 @@ function init(){
   $("#providerStatus").onclick=openProviders;
   $("#btnConnectTop").onclick=openProviders;
   $("#btnAttach").onclick=()=>$("#importFilesInput").click();
+  // Fire dictation (desktop builds only — button is CSS-hidden on web)
+  {
+    const fireBtn=$("#btnFire");
+    let fireSess=null, fireOn=false, fireBase="";
+    const setFireUI=(on)=>{ fireBtn.classList.toggle("listening", on); fireBtn.textContent = on ? "⏹" : "🔥"; fireBtn.title = on ? "Stop Fire dictation" : "Fire dictation (desktop) — talk, Fire types"; };
+    if(fireBtn) fireBtn.onclick=()=>{
+      if(!document.body.classList.contains("packaged")){ toast("🔥 Fire dictation is a desktop-app feature — download Lynx for macOS/Windows/Linux to talk-to-type."); return; }
+      if(!LYNX.fireSupported()){ toast("Fire needs the Lynx desktop app (local engine) — download it from the site."); return; }
+      const inp=$("#promptInput");
+      if(fireOn){ fireSess && fireSess.stop(); fireOn=false; setFireUI(false); return; }
+      fireBase = inp.value ? inp.value.replace(/\s+$/,"") + " " : "";
+      fireSess = LYNX.fireSession({
+        onPartial:(t)=>{ inp.value = fireBase + LYNX.fireClean(t); autoGrow(inp); },
+        onFinal:(t)=>{ fireBase = inp.value ? inp.value.replace(/\s+$/,"") + " " : ""; },
+        onState:(st, err)=>{
+          if(st==="error"){ fireOn=false; setFireUI(false); toast(err || "Fire stopped"); }
+          if(st==="listening"){ fireOn=true; setFireUI(true); toast("🔥 Fire listening — talk…"); }
+          if(st==="stopped"){ fireOn=false; setFireUI(false); inp.focus(); }
+        }
+      });
+      fireSess.start();
+    };
+  }
   $("#mentionBtn").onclick=()=>{
     const files=store.allFiles().slice(0,8);
     inp.value+=" @"+(files[0]||"index.html")+" "; autoGrow(inp); inp.focus();
