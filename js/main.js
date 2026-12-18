@@ -217,6 +217,56 @@ function renderDocLogos(){
   const g=$("#docProviderLogos"); if(!g) return;
   g.innerHTML=LYNX.providers.filter(p=>!p.extended).map(p=>'<span class="doc-logo-tile"><img src="'+(p.id==="lynx-local"?"assets/lynx-icon.svg":"assets/providers/"+p.id+".png")+'" alt="'+esc(p.name)+' logo" loading="lazy" onerror="this.parentNode.classList.add(\'no-logo\')"><small>'+esc(p.name)+'</small></span>').join("");
 }
+/* ---------- Liquid Glass: gooey nav blob (smooth-union merge, spring physics) ---------- */
+function initLiquidNav(){
+  const nav=document.querySelector(".main-nav");
+  if(!nav || !document.querySelector("#lynx-goo")) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  nav.classList.add("liquid-active");
+  nav.style.position="relative";
+  const layer=document.createElement("div");
+  layer.className="liquid-nav"; layer.setAttribute("aria-hidden","true");
+  nav.insertBefore(layer, nav.firstChild);
+  const mk=()=>{ const b=document.createElement("div"); b.className="liquid-blob"; layer.appendChild(b); return b; };
+  const stay=mk(), neck=mk();
+  const items=$$(".main-nav > .nav-link, .main-nav > .nav-item > .nav-link");
+  let cur={x:0,w:0}, tgt=null, raf=null, lastT=performance.now();
+  const apply=()=>{
+    const {x,w}=cur;
+    stay.style.left=x+"px"; stay.style.width=w+"px";
+  };
+  const step=(t)=>{
+    const dt=Math.min(50, t-lastT)/16.666; lastT=t;
+    if(!tgt){ raf=null; return; }
+    const k=1-Math.pow(0.0001, dt/60); // critically-damped-ish smoothing
+    const gap=tgt.x-cur.x, dw=tgt.w-cur.w;
+    cur.x+=gap*k; cur.w+=dw*k;
+    // neck stretches between previous rest and target while travelling (liquid merge)
+    const midX=Math.min(cur.x,tgt.x), endX=Math.max(cur.x+cur.w,tgt.x+tgt.w);
+    neck.style.left=midX+"px"; neck.style.width=Math.max(0,endX-midX)+"px";
+    apply();
+    if(Math.abs(gap)<0.6 && Math.abs(dw)<0.6){ cur={...tgt}; neck.style.width=tgt.w+"px"; neck.style.left=tgt.x+"px"; apply(); raf=null; return; }
+    raf=requestAnimationFrame(step);
+  };
+  const go=(el)=>{
+    if(!el) return;
+    const nr=nav.getBoundingClientRect(), r=el.getBoundingClientRect();
+    tgt={x:r.left-nr.left, w:r.width};
+    stay.classList.add("on"); neck.classList.add("on");
+    if(reduced){ cur={...tgt}; apply(); neck.style.left=tgt.x+"px"; neck.style.width=tgt.w+"px"; return; }
+    if(!raf){ lastT=performance.now(); raf=requestAnimationFrame(step); }
+  };
+  const hide=()=>{ stay.classList.remove("on"); neck.classList.remove("on"); };
+  items.forEach(el=>{
+    el.addEventListener("mouseenter",()=>go(el));
+    el.addEventListener("focus",()=>go(el));
+    el.addEventListener("click",()=>go(el));
+  });
+  nav.addEventListener("mouseleave",hide);
+  nav.addEventListener("focusout",(e)=>{ if(!nav.contains(e.relatedTarget)) hide(); });
+  window.addEventListener("resize",()=>{ const a=items.find(el=>el.matches(":hover")); if(a) go(a); });
+}
+
 function boot(){
   if(window.LYNX_PACKAGED) document.body.classList.add("packaged");
   renderMarquee(); renderExamples(); renderBlog(); renderDocsNav(); renderDocLogos();
@@ -248,7 +298,18 @@ function boot(){
     const go=()=>{ const el=$("#compare"); if(el) window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 84, behavior:"instant"}); };
     if(currentView!=="home"){ location.hash="#/"; setTimeout(go,150); } else go();
   });
+  $$("[data-glassdemo]").forEach(b=>b.onclick=()=>{
+    $$("[data-glassdemo]").forEach(x=>x.classList.toggle("on",x===b));
+    const mode=b.dataset.glassdemo;
+    const chat=$(".demo-chat"), code=$(".demo-code");
+    if(mode==="live"){ if(chat) chat.style.display=""; if(code) code.style.display=""; }
+    if(mode==="code"){ if(chat) chat.style.display="none"; if(code){ code.style.display=""; code.style.gridColumn="1 / -1"; } }
+    if(mode==="preview"){ if(code) code.style.display="none"; if(chat){ chat.style.display=""; chat.style.gridColumn="1 / -1"; } }
+    if(mode!=="code" && code) code.style.gridColumn="";
+    if(mode!=="preview" && chat) chat.style.gridColumn="";
+  });
   bindModals();
+  initLiquidNav();
   applyRoute(false);
   observeReveals();
 }
