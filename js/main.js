@@ -20,6 +20,7 @@ function parseRoute(){
   if(parts[0]==="app") return {view:"app"};
   if(parts[0]==="product") return {view:"product"};
   if(parts[0]==="examples") return {view:"examples"};
+  if(parts[0]==="fire") return {view:"fire"};
   if(parts[0]==="docs") return {view:"docs", doc:parts[1]||"getting-started"};
   return {view:"home"};
 }
@@ -217,6 +218,60 @@ function renderDocLogos(){
   const g=$("#docProviderLogos"); if(!g) return;
   g.innerHTML=LYNX.providers.filter(p=>!p.extended).map(p=>'<span class="doc-logo-tile"><img src="'+(p.id==="lynx-local"?"assets/lynx-icon.svg":"assets/providers/"+p.id+".png")+'" alt="'+esc(p.name)+' logo" loading="lazy" onerror="this.parentNode.classList.add(\'no-logo\')"><small>'+esc(p.name)+'</small></span>').join("");
 }
+/* ---------- Fire page: live dictation demo ---------- */
+function initFirePage(){
+  const micBtn=$("#fireMicBtn"); if(!micBtn) return;
+  const tx=$("#fireTranscript"), hint=$("#fireHint"), wpmEl=$("#fireWpm"), modeEl=$("#fireModeLabel");
+  let sess=null, listening=false, finalText="", startTs=0, interimText="";
+  const render=()=>{
+    const clean=LYNX.fireClean(finalText + interimText);
+    tx.innerHTML = clean
+      ? '<span class="fire-final">'+esc(clean)+'</span>'+(interimText?' <span class="fire-heard">'+esc(LYNX.fireClean(interimText))+'</span>':"")
+      : '<span class="fire-empty">Press the flame and talk — your words land here, cleaned up like a prompt.</span>';
+    if(listening && startTs){
+      const mins=(Date.now()-startTs)/60000;
+      const words=clean.split(/\s+/).filter(Boolean).length;
+      wpmEl.textContent = words>2 ? Math.round(words/Math.max(mins,0.01))+" wpm" : "";
+    } else wpmEl.textContent="";
+  };
+  const setUI=(on)=>{
+    micBtn.classList.toggle("listening", on);
+    micBtn.textContent = on ? "⏹" : "🔥";
+    micBtn.setAttribute("aria-label", on ? "Stop Fire dictation" : "Start Fire dictation");
+    hint.textContent = on ? "Listening… talk naturally. Click to stop." : "Hold nothing — just talk. Click to stop.";
+  };
+  modeEl.textContent = LYNX.fireMode()==="none" ? "Desktop app recommended" : LYNX.fireMode()==="desktop" ? "Desktop engine" : "Web Speech API";
+  micBtn.onclick=()=>{
+    if(listening){ sess && sess.stop(); listening=false; setUI(false); render(); return; }
+    if(!LYNX.fireSupported()){
+      toast("Speech recognition needs Chrome/Edge on the web — or use Fire in the Lynx desktop app.");
+      hint.textContent = "Not supported in this browser — desktop app recommended.";
+      return;
+    }
+    finalText=""; interimText=""; startTs=Date.now();
+    sess=LYNX.fireSession({
+      onPartial:(t)=>{ interimText=t; render(); },
+      onFinal:(t)=>{ finalText=(finalText?finalText.replace(/\s+$/,"")+" ":"")+t; interimText=""; render(); },
+      onState:(st,err)=>{
+        if(st==="listening"){ listening=true; setUI(true); render(); }
+        if(st==="stopped"){ listening=false; setUI(false); render(); }
+        if(st==="error"){ listening=false; setUI(false); hint.textContent=err||"Dictation error."; render(); }
+      }
+    });
+    sess.start();
+  };
+  const sendBtn=$("#fireSendBtn");
+  if(sendBtn) sendBtn.onclick=()=>{
+    const clean=LYNX.fireClean(finalText + interimText);
+    if(!clean){ toast("Dictate something first — hit the flame and talk."); return; }
+    if(window.LYNX && LYNX.ws && LYNX.ws.setPrompt){
+      location.hash="#/app";
+      setTimeout(()=>{ try{ LYNX.ws.setPrompt(clean); }catch(e){} }, 350);
+      toast("Sent to Lynx — press Send when ready.");
+    }
+  };
+}
+
 /* ---------- Liquid Glass: gooey nav blob (smooth-union merge, spring physics) ---------- */
 function initLiquidNav(){
   const nav=document.querySelector(".main-nav");
@@ -308,6 +363,7 @@ function boot(){
     if(mode!=="code" && code) code.style.gridColumn="";
     if(mode!=="preview" && chat) chat.style.gridColumn="";
   });
+  initFirePage();
   bindModals();
   initLiquidNav();
   applyRoute(false);
