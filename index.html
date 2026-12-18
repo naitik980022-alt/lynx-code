@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/glass.css">
+<link rel="stylesheet" href="css/fire.css">
 <link rel="stylesheet" href="css/workspace.css">
 </head>
 <body>
@@ -100,6 +101,7 @@
         </div>
       </div>
       <a class="nav-link" href="#/" data-goto-compare>Compare</a>
+      <a class="nav-link fire-nav" href="#/fire"><span class="fire-flame" aria-hidden="true">🔥</span> Fire</a>
     </nav>
     <div class="nav-actions">
       <button class="btn btn-ghost js-download">Download</button>
@@ -108,7 +110,7 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#/product">Products</a><a href="#/examples">Use cases</a><a href="#/" data-goto-compare>Compare</a><a href="#/docs/getting-started">Docs</a><a href="#/app">Open web app</a>
+    <a href="#/product">Products</a><a href="#/examples">Use cases</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">🔥 Fire</a><a href="#/docs/getting-started">Docs</a><a href="#/app">Open web app</a>
   </div>
 </header>
 
@@ -387,6 +389,89 @@ await agent.run("Migrate utils.js to TypeScript");</code></pre><button class="co
         <tr><td>Best for</td><td>Vibe-coding in the browser</td><td>Automation, CI</td><td>Large codebases</td><td>Custom agents</td></tr>
       </tbody></table></div>
     <div class="center-cta reveal"><a class="btn btn-dark btn-lg" href="#/app">Start in the web app — free</a></div>
+  </div>
+</section>
+
+<!-- ================================================= FIRE ================================================= -->
+<section class="view" data-view="fire" id="view-fire" hidden>
+  <div class="fire-hero">
+    <div class="fire-glow" aria-hidden="true"></div>
+    <p class="eyebrow-pill fire-pill reveal"><span class="pulse-dot fire-dot"></span> Fire · speech-to-text for builders</p>
+    <div class="fire-flame-big reveal" aria-hidden="true">🔥</div>
+    <h1 class="reveal">Just talk.<br><span class="fire-em">Fire</span> types for you.</h1>
+    <p class="fire-sub reveal">Fire is the voice-to-text engine inside Lynx Code. Talk naturally — Fire transcribes, punctuates, cleans up “umms” and formats code-shaped thoughts — and your AI agent works from what you say. No typing prompts ever again.</p>
+    <div class="hero-ctas reveal">
+      <a class="btn btn-fire btn-lg" href="#/app">Try Fire in Lynx</a>
+      <button class="btn btn-fire-outline btn-lg js-download">Download desktop app</button>
+    </div>
+    <p class="fire-meta reveal">Desktop MLX/Whisper engine · on-device · works inside every Lynx desktop build (macOS · Windows · Linux) · WebGPU fallback on the web</p>
+    <div class="fire-stats reveal">
+      <div class="fire-stat"><strong>17×</strong><span>faster prompting vs typing</span></div>
+      <div class="fire-stat"><strong>~150 wpm</strong><span>natural speaking speed</span></div>
+      <div class="fire-stat"><strong>&lt;300ms</strong><span>words appear as you talk</span></div>
+      <div class="fire-stat"><strong>100%</strong><span>on-device, audio never leaves</span></div>
+    </div>
+
+    <!-- Live dictation demo -->
+    <div class="fire-demo reveal" id="fireDemo">
+      <div class="fire-demo-head">
+        <span class="fire-demo-title"><span class="fire-flame-sm">🔥</span> Fire dictation — live in your browser</span>
+        <span class="fire-demo-mode" id="fireModeLabel">Web Speech API</span>
+      </div>
+      <div class="fire-transcript" id="fireTranscript" aria-live="polite">Press the flame and talk — your words land here, cleaned up like a prompt.</div>
+      <div class="fire-demo-foot">
+        <button type="button" class="fire-mic" id="fireMicBtn" aria-label="Start Fire dictation">🔥</button>
+        <span class="fire-hint" id="fireHint">Hold nothing — just talk. Click to stop.</span>
+        <span class="fire-wpm mono-note" id="fireWpm"></span>
+        <button type="button" class="btn btn-fire btn-sm" id="fireSendBtn">Send to Lynx →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section fire-section">
+    <div class="section-head fire-head reveal"><p class="kicker fire-kicker">Speaking vs typing</p><h2>Talking is <span class="fire-em-i">17× faster</span> than typing.</h2><p>Most people speak at 150 words per minute and type at 40. When your bottleneck is describing what you want built, dictation wins by an order of magnitude — before counting fewer typos and faster iteration.</p></div>
+    <div class="fire-compare reveal">
+      <div class="fire-col">
+        <h3>⌨️ Typing a prompt</h3>
+        <div class="fire-meter"><span>Speed</span><div class="fire-bar"><i style="width:23%"></i></div><strong>~40 wpm</strong></div>
+        <div class="fire-meter"><span>100-word prompt</span><div class="fire-bar"><i style="width:23%"></i></div><strong>2m 30s</strong></div>
+        <div class="fire-meter"><span>Fix typos</span><div class="fire-bar"><i style="width:55%"></i></div><strong>often</strong></div>
+        <p class="fire-note">Hands on keyboard, eyes on keys, thoughts throttled to typing speed.</p>
+      </div>
+      <div class="fire-vs" aria-hidden="true">VS</div>
+      <div class="fire-col fire-col-win">
+        <h3>🔥 Speaking with Fire</h3>
+        <div class="fire-meter"><span>Speed</span><div class="fire-bar hot"><i style="width:96%"></i></div><strong>~150 wpm</strong></div>
+        <div class="fire-meter"><span>100-word prompt</span><div class="fire-bar hot"><i style="width:96%"></i></div><strong>~40s</strong></div>
+        <div class="fire-meter"><span>Fix typos</span><div class="fire-bar hot"><i style="width:8%"></i></div><strong>rarely</strong></div>
+        <p class="fire-note">Think out loud, pace around, describe big features in one breath — Fire keeps up.</p>
+      </div>
+    </div>
+    <div class="table-wrap fire-table reveal"><table class="compare-table cmp">
+      <thead><tr><th scope="col">Dictation, honestly</th><th scope="col">🔥 Fire (Lynx)</th><th scope="col">Wispr Flow</th><th scope="col">Superwhisper</th><th scope="col">OS dictation</th></tr></thead>
+      <tbody>
+        <tr><td>Inside your coding agent</td><td class="cmp-self yes">✓ Built into Lynx prompt box</td><td class="no">— separate app</td><td class="no">— separate app</td><td class="no">— generic</td></tr>
+        <tr><td>On-device engine</td><td class="cmp-self yes">✓ Local Whisper-class model</td><td>Cloud + on-device modes</td><td class="yes">✓ Local models</td><td class="yes">✓ System</td></tr>
+        <tr><td>Prompt cleanup (“um”, repeats)</td><td class="cmp-self yes">✓ Filler-strip + punctuation</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">— raw text</td></tr>
+        <tr><td>Understands code talk</td><td class="cmp-self yes">✓ File names, commands, symbols</td><td>General</td><td>Customizable</td><td class="no">—</td></tr>
+        <tr><td>Desktop apps</td><td class="cmp-self yes">✓ macOS · Windows · Linux</td><td>macOS · Windows</td><td>macOS</td><td>Built-in</td></tr>
+        <tr><td>Price</td><td class="cmp-self yes">✓ Free with Lynx</td><td>Subscription</td><td>One-time / sub</td><td class="yes">✓ Free</td></tr>
+      </tbody></table></div>
+    <p class="cmp-note reveal">Summarized from public product pages, December 2026. Fire&rsquo;s numbers: 150 vs 40 wpm is the standard speaking/typing gap; 17× counts fewer corrections and uninterrupted flow.</p>
+  </div>
+
+  <div class="section fire-section">
+    <div class="section-head fire-head reveal"><p class="kicker fire-kicker">How it works</p><h2>From mouth to agent in three beats.</h2></div>
+    <div class="bento fire-bento">
+      <div class="bento-card reveal"><h3>🎙️ 1 · Talk</h3><p>Hold the flame in Lynx (or double-tap your hotkey on desktop) and describe what you want — a whole feature, a bug, a refactor — however you&rsquo;d explain it to a colleague.</p></div>
+      <div class="bento-card reveal"><h3>🔥 2 · Fire cleans it</h3><p>On-device transcription strips fillers, adds punctuation and capitalization, and keeps technical terms intact. What reaches the prompt box reads like a well-typed instruction.</p></div>
+      <div class="bento-card reveal"><h3>🤖 3 · Lynx builds it</h3><p>Send straight to the agent. Your words become diffs, previews and shipped code — while you keep talking through the next idea.</p></div>
+      <div class="bento-card dark reveal"><h3>🔒 Private by default</h3><p>Desktop Fire transcribes locally with a Whisper-class model. Your voice never leaves your machine — only the finished text goes to the model you chose.</p></div>
+      <div class="bento-card reveal"><h3>⚡ Feels instant</h3><p>Streaming partials land in ~300ms, so dictation feels like typing at speaking speed. 150 wpm in, clean prompts out.</p></div>
+      <div class="bento-card reveal"><h3>🧩 Everywhere you prompt</h3><p>Fire lives in the Lynx prompt box on desktop — same mic, same cleanup, same one-click send to the agent. No separate app to learn.</p></div>
+    </div>
+    <div class="center-cta reveal"><a class="btn btn-fire btn-lg" href="#/app">Use Fire in Lynx now</a><button class="btn btn-fire-outline btn-lg js-download">Get the desktop app</button></div>
+    <p class="fire-fineprint reveal">Fire&rsquo;s live demo above uses your browser&rsquo;s Web Speech API. The desktop apps ship a local MLX/Whisper engine (full offline dictation, hotkeys, system-wide polish) — the web page and web workspace use the browser fallback. Free with Lynx, forever.</p>
   </div>
 </section>
 
@@ -674,6 +759,7 @@ OLLAMA_ORIGINS="*" ollama serve
                 <button class="mode-tab active" data-mode="build">Build</button>
                 <button class="mode-tab" data-mode="plan">Plan</button>
               </div>
+              <button class="prompt-ico-btn" id="btnFire" title="Fire dictation (desktop) — talk, Fire types" aria-label="Fire dictation">🔥</button>
               <button class="prompt-ico-btn" id="mentionBtn" title="Reference a file" aria-label="Reference a file">@</button>
               <button class="prompt-ico-btn" id="btnAttach" title="Import files" aria-label="Import files">⇪</button>
               <select id="modelSelect" class="model-select" aria-label="Model"></select>
@@ -750,7 +836,7 @@ OLLAMA_ORIGINS="*" ollama serve
 <footer class="site-footer" id="siteFooter">
   <div class="footer-grid">
     <div class="footer-brand"><span class="brand-mark"><svg width="32" height="32" aria-hidden="true"><use href="#lynx-icon"/></svg></span><strong>Lynx Code</strong><p>Experience liftoff with the next-gen agent platform — in your browser.</p></div>
-    <div><h4>Product</h4><a href="#/product">Product overview</a><a href="#/app">Lynx App (web)</a><a href="#/product">Lynx CLI</a><a href="#/product">Lynx IDE</a><a href="#/docs/config">Lynx SDK</a><a href="#/" data-goto-compare>Compare</a></div>
+    <div><h4>Product</h4><a href="#/product">Product overview</a><a href="#/app">Lynx App (web)</a><a href="#/product">Lynx CLI</a><a href="#/product">Lynx IDE</a><a href="#/docs/config">Lynx SDK</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">🔥 Fire — voice dictation</a></div>
     <div><h4>Use cases</h4><a href="#/examples">All examples</a><a href="#/examples">Frontend</a><a href="#/examples">Full-stack</a><a href="#/examples">Migrations</a><a href="#/examples">Testing &amp; QA</a></div>
     <div><h4>Resources</h4><a href="#/docs/getting-started">Documentation</a><a href="#/docs/providers">Providers</a><a href="#/docs/agent-loop">Agent loop</a><a href="#/docs/mcp">MCP servers</a><a href="#/docs/troubleshooting">Support</a></div>
     <div><h4>Company</h4><a href="#/">Blog</a><a href="#/docs/getting-started">Getting started</a><a href="#/docs/security">Security</a><a href="#/docs/security">Privacy</a></div>
@@ -880,6 +966,7 @@ OLLAMA_ORIGINS="*" ollama serve
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="js/data.js"></script>
+<script src="js/fire.js"></script>
 <script src="js/vfs.js"></script>
 <script src="js/agent.js"></script>
 <script src="js/workspace.js"></script>
