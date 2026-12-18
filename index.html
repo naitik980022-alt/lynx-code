@@ -20,9 +20,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/glass.css">
 <link rel="stylesheet" href="css/workspace.css">
 </head>
 <body>
+
+<!-- Liquid Glass lensing filters (SVG displacement + goo merge), inspired by al1h3n/liquid-rust -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="lynx-lens" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="lynx-goo" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+      <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/>
+      <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+    </filter>
+  </defs>
+</svg>
 
 <!-- Lynx logo symbols: faceted lynx on a dark squircle (app icon) + single-colour glyph -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -103,6 +119,7 @@
 
   <div class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
+    <div class="liquid-backdrop" aria-hidden="true"><div class="lb-blob lb-1"></div><div class="lb-blob lb-2"></div><div class="lb-blob lb-3"></div></div>
     <p class="eyebrow-pill reveal"><span class="pulse-dot"></span> Lynx 2.0 · Agent harness now in your browser</p>
     <h1 class="reveal">Experience liftoff<br>with the next&#8209;gen<br><span class="hero-em">agent platform.</span></h1>
     <p class="hero-sub reveal">Lynx Code is a fully functional coding agent that runs entirely in your browser. Import a project, connect any of 220+ providers — or your own OpenAI&#8209;compatible endpoint — and watch the agent observe, plan, act, and verify your code into existence.</p>
@@ -130,6 +147,11 @@
           </div>
           <div class="demo-reply" id="demoReply">Writing a premium, minimal landing page — hero, features, FAQ accordion and a signup form. Then I’ll verify the build.</div>
           <div class="demo-inputbar"><span class="demo-mode">Build</span><span class="demo-model">gpt-oss-20b · free endpoint</span><span class="demo-send">↑</span></div>
+          <div class="glass-dock" role="group" aria-label="Hero demo controls">
+            <button type="button" class="on" data-glassdemo="live">Live demo</button>
+            <button type="button" data-glassdemo="code">Code</button>
+            <button type="button" data-glassdemo="preview">Preview</button>
+          </div>
         </div>
         <div class="demo-code" aria-hidden="true">
           <div class="demo-filetabs"><span class="active">index.html</span><span>styles.css</span><span>app.js</span></div>
