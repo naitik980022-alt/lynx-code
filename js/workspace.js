@@ -744,7 +744,7 @@ function init(){
   {
     const fireBtn=$("#btnFire");
     let fireSess=null, fireOn=false, fireBase="";
-    const setFireUI=(on)=>{ fireBtn.classList.toggle("listening", on); fireBtn.textContent = on ? "⏹" : "🔥"; fireBtn.title = on ? "Stop Fire dictation" : "Fire dictation (desktop) — talk, Fire types"; };
+    const setFireUI=(on)=>{ fireBtn.classList.toggle("listening", on); fireBtn.innerHTML = on ? '<span style="font-size:13px;font-weight:800">■</span>' : '<img src="assets/fire-logo.png" alt="" width="18" height="18" draggable="false">'; fireBtn.title = on ? "Stop Fire dictation" : "Fire dictation (desktop) — talk, Fire types"; };
     if(fireBtn) fireBtn.onclick=()=>{
       if(!document.body.classList.contains("packaged")){ toast("🔥 Fire dictation is a desktop-app feature — download Lynx for macOS/Windows/Linux to talk-to-type."); return; }
       if(!LYNX.fireSupported()){ toast("Fire needs the Lynx desktop app (local engine) — download it from the site."); return; }
