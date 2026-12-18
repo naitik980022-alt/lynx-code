@@ -218,7 +218,48 @@ function renderDocLogos(){
   const g=$("#docProviderLogos"); if(!g) return;
   g.innerHTML=LYNX.providers.filter(p=>!p.extended).map(p=>'<span class="doc-logo-tile"><img src="'+(p.id==="lynx-local"?"assets/lynx-icon.svg":"assets/providers/"+p.id+".png")+'" alt="'+esc(p.name)+' logo" loading="lazy" onerror="this.parentNode.classList.add(\'no-logo\')"><small>'+esc(p.name)+'</small></span>').join("");
 }
-/* ---------- Fire page: live dictation demo ---------- */
+/* ---------- Fire page: ember canvas + live dictation demo ---------- */
+function initFireEmbers(){
+  const cv=$("#fireEmbers"); if(!cv) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced) return;
+  const ctx=cv.getContext("2d");
+  let W=0,H=0,raf=null,parts=[];
+  const resize=()=>{
+    const r=cv.parentElement.getBoundingClientRect();
+    W=cv.width=Math.max(320,Math.floor(r.width));
+    H=cv.height=Math.max(320,Math.floor(r.height));
+  };
+  const spawn=(init)=>{
+    const x=Math.random()*W;
+    return { x, y: init?Math.random()*H:H+10, r:.8+Math.random()*2.2,
+      vy:.35+Math.random()*1.1, vx:(Math.random()-.5)*.5, life:0, max:260+Math.random()*320,
+      hue: 18+Math.random()*26, drift:Math.random()*Math.PI*2 };
+  };
+  const seed=()=>{ parts=[]; const n=Math.min(110, Math.floor(W/12)); for(let i=0;i<n;i++) parts.push(spawn(true)); };
+  const tick=()=>{
+    if(currentView!=="fire"){ raf=null; return; }
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.life++;
+      p.drift+=0.02;
+      p.x+=p.vx+Math.sin(p.drift)*0.35;
+      p.y-=p.vy;
+      const fade=Math.min(1,p.life/40)*Math.max(0,1-p.life/p.max);
+      if(p.y<-12||p.life>p.max){ Object.assign(p, spawn(false)); continue; }
+      const grad=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      grad.addColorStop(0,"hsla("+p.hue+",100%,"+(62+Math.sin(p.drift*3)*10)+"%,"+(0.85*fade)+")");
+      grad.addColorStop(1,"hsla("+p.hue+",100%,50%,0)");
+      ctx.fillStyle=grad;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*4,0,Math.PI*2); ctx.fill();
+    }
+    raf=requestAnimationFrame(tick);
+  };
+  const start=()=>{ if(!raf){ resize(); seed(); raf=requestAnimationFrame(tick); } };
+  new IntersectionObserver((es)=>{ (es[0].isIntersecting?start:()=>{ if(raf){cancelAnimationFrame(raf); raf=null;} })(); },{threshold:.05}).observe(cv);
+  window.addEventListener("resize",()=>{ resize(); seed(); });
+}
+
 function initFirePage(){
   const micBtn=$("#fireMicBtn"); if(!micBtn) return;
   const tx=$("#fireTranscript"), hint=$("#fireHint"), wpmEl=$("#fireWpm"), modeEl=$("#fireModeLabel");
@@ -236,7 +277,7 @@ function initFirePage(){
   };
   const setUI=(on)=>{
     micBtn.classList.toggle("listening", on);
-    micBtn.textContent = on ? "⏹" : "🔥";
+    micBtn.innerHTML = on ? '<span style="font-size:20px;font-weight:800;color:#ffb37a">■</span>' : '<img class="fire-mic-img" src="assets/fire-logo.png" alt="" draggable="false">';
     micBtn.setAttribute("aria-label", on ? "Stop Fire dictation" : "Start Fire dictation");
     hint.textContent = on ? "Listening… talk naturally. Click to stop." : "Hold nothing — just talk. Click to stop.";
   };
@@ -363,7 +404,7 @@ function boot(){
     if(mode!=="code" && code) code.style.gridColumn="";
     if(mode!=="preview" && chat) chat.style.gridColumn="";
   });
-  initFirePage();
+  initFirePage(); initFireEmbers();
   bindModals();
   initLiquidNav();
   applyRoute(false);
