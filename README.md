@@ -49,8 +49,8 @@ python3 -m http.server 8000
   `web_search`, `web_fetch`.
   - **Free, no key**: Pollinations endpoint (open-weight models) or Lynx Local
     (SmolLM2/Qwen running in-browser via Transformers.js).
-  - **Real mode**: connect any of 251 providers in the directory, any OpenAI-compatible
-    endpoint, or local Ollama/LM Studio/vLLM/LiteLLM. Keys stay on your machine. Free models included: Pollinations + Lynx Local + NVIDIA NIM (via Lynx proxy) with no key, and OpenCode Zen / GitHub Models free tiers with your own free key.
+  - **Real mode**: connect any of 267 providers in the directory, any OpenAI-compatible
+    endpoint, or local Ollama/LM Studio/vLLM/LiteLLM. Keys stay on your machine. Free models included: Pollinations + Lynx Local + NVIDIA NIM (via Lynx proxy) with no key, and OpenCode Zen free tier with your own free key.
   - Build/Plan modes with permission diffs (allow once / always / deny).
 - **Docs (`#/docs/...`)** — getting started, agent loop, permissions, providers,
   web search & no-key models, custom endpoints, local models, `lynx.json`, MCP,
@@ -80,7 +80,7 @@ Checksums: `dist/SHA256SUMS`.
 lynx serve --open                 # serve the workspace at http://127.0.0.1:4173/#/app
 lynx init my-site --template landing
 lynx export ./my-site --zip my-site.zip
-lynx providers                    # 251-provider directory
+lynx providers                    # 267-provider directory
 lynx doctor                       # diagnose install
 ```
 
