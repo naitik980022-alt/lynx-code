@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lynx Code — The agent-first coding workspace in your browser</title>
-<meta name="description" content="Lynx Code is a fully-functional AI coding agent that runs in your browser. Import or export projects, connect 220+ LLM providers or any OpenAI-compatible endpoint, and vibe-code with a visible agent loop.">
+<meta name="description" content="Lynx Code is a fully-functional AI coding agent that runs in your browser. Import or export projects, connect 251 LLM providers (incl. OpenCode Zen free models) or any OpenAI-compatible endpoint, and vibe-code with a visible agent loop. Available for macOS, Windows and Linux.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lynx Code — The agent-first coding workspace in your browser">
 <meta property="og:description" content="Free forever. 251 providers, in-browser open-weight models, web search, live preview, and real installers for macOS, Windows & Linux.">
@@ -63,7 +63,7 @@
 
 <!-- ============ SITE HEADER ============ -->
 <header class="site-header" id="siteHeader">
-  <div class="announce"><a href="#/docs/providers">New · 220+ providers in the directory <span>Connect any model →</span></a></div>
+  <div class="announce"><a href="#/docs/providers">New · 251 providers incl. OpenCode Zen free models <span>Connect any model →</span></a></div>
   <div class="nav-wrap">
     <a class="brand" href="#/" aria-label="Lynx Code home">
       <span class="brand-mark"><svg width="28" height="28" aria-hidden="true"><use href="#lynx-icon"/></svg></span>
@@ -74,7 +74,7 @@
         <button class="nav-link" type="button">Products <span class="chev">⌄</span></button>
         <div class="drop">
           <a href="#/product">See overview</a>
-          <a href="#/app">Lynx App — web workspace</a>
+          <a href="#/product">Lynx Desktop — native app</a>
           <a href="#/product">Lynx CLI</a>
           <a href="#/product">Lynx IDE</a>
           <a href="#/product">Lynx SDK</a>
@@ -105,12 +105,12 @@
     </nav>
     <div class="nav-actions">
       <button class="btn btn-ghost js-download">Download</button>
-      <a class="btn btn-dark" href="#/app">Open web app</a>
+      <button class="btn btn-dark js-download">Download</button>
       <button class="hamburger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#/product">Products</a><a href="#/examples">Use cases</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">Fire — voice dictation</a><a href="#/docs/getting-started">Docs</a><a href="#/app">Open web app</a>
+    <a href="#/product">Products</a><a href="#/examples">Use cases</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">Fire — voice dictation</a><a href="#/docs/getting-started">Docs</a><button class="js-download" style="background:none;border:0;font:inherit;font-weight:600;padding:12px 4px;text-align:left;cursor:pointer">Download</button>
   </div>
 </header>
 
@@ -126,10 +126,10 @@
     <h1 class="reveal">Experience liftoff<br>with the next&#8209;gen<br><span class="hero-em">agent platform.</span></h1>
     <p class="hero-sub reveal">Lynx Code is a fully functional coding agent that runs entirely in your browser. Import a project, connect any of 220+ providers — or your own OpenAI&#8209;compatible endpoint — and watch the agent observe, plan, act, and verify your code into existence.</p>
     <div class="hero-ctas reveal">
-      <a class="btn btn-dark btn-lg" href="#/app">Open web app</a>
-      <button class="btn btn-outline btn-lg js-download">Download for desktop</button>
+      <button class="btn btn-dark btn-lg js-download">Download for desktop</button>
+      <a class="btn btn-outline btn-lg" href="#/docs/getting-started">Get started</a>
     </div>
-    <p class="hero-meta reveal">Available on macOS · Windows · Linux · and the <a href="#/app">web app</a> — no install needed to start</p>
+    <p class="hero-meta reveal">Available on macOS · Windows · Linux — free, forever</p>
 
     <!-- Hero workspace mock / live demo -->
     <div class="hero-demo reveal" id="heroDemo">
@@ -171,7 +171,7 @@
       <div class="demo-foot">
         <span id="demoCounter">01 / 03 — Frontend build</span>
         <span class="demo-dots"><button class="demo-dot active" data-demo="0" aria-label="Demo 1"></button><button class="demo-dot" data-demo="1" aria-label="Demo 2"></button><button class="demo-dot" data-demo="2" aria-label="Demo 3"></button></span>
-        <a href="#/app" class="demo-try">Try it live →</a>
+        <button class="demo-try js-download" style="background:none;border:0;font:inherit;cursor:pointer">Get the app →</button>
       </div>
     </div>
   </div>
@@ -189,8 +189,8 @@
       <p>Lynx Code is our agentic development platform, allowing anyone to build in the agent-first era — in the browser, in the terminal, in your IDE, or from code.</p>
     </div>
     <div class="surface-grid">
-      <a class="surface-card reveal" href="#/app">
-        <div class="surface-text"><h3>Lynx App</h3><p>Your command center in the browser. Import any project, run the agent in parallel sessions, preview live, and export when you’re done. No install required.</p><span class="card-link">Open web app →</span></div>
+      <a class="surface-card reveal" href="#/product">
+        <div class="surface-text"><h3>Lynx Desktop</h3><p>Your command center. Import any project, run the agent in parallel sessions, preview live, dictate with Fire — then export when you’re done.</p><span class="card-link">Download Lynx →</span></div>
         <div class="surface-mock mock-app" aria-hidden="true"><span class="mock-bar"></span><span class="mock-line w70"></span><span class="mock-line w50"></span><span class="mock-tool">✎ write_file · index.html</span><span class="mock-tool">›_ npm run build ✓</span><span class="mock-input">Build anything… <i>↑</i></span></div>
       </a>
       <a class="surface-card reveal" href="#/product">
@@ -247,7 +247,7 @@
         <th scope="col"><img src="assets/brands/opencode.png" alt="OpenCode logo">OpenCode</th>
       </tr></thead>
       <tbody>
-        <tr><td>Zero-install start</td><td class="cmp-self yes">✓ Browser tab + desktop app</td><td>Web app + desktop</td><td class="no">— Terminal install</td><td>Web via <code>pair</code> link</td></tr>
+        <tr><td>Zero-install start</td><td class="cmp-self yes">✓ Desktop app, one download</td><td>Web app + desktop</td><td class="no">— Terminal install</td><td>Web via <code>pair</code> link</td></tr>
         <tr><td>Model choice</td><td class="cmp-self yes">✓ 251 providers + any OpenAI-compatible</td><td>Gemini-first</td><td>Claude-first</td><td>75+ providers (models.dev)</td></tr>
         <tr><td>Bring your own key</td><td class="cmp-self yes">✓</td><td>Via AI Studio</td><td>API key or subscription</td><td class="yes">✓</td></tr>
         <tr><td>Import / export in the UI</td><td class="cmp-self yes">✓ Drag-drop, .zip, .lynx.json</td><td class="no">— Local folders</td><td class="no">— Local filesystem</td><td class="no">— Local filesystem</td></tr>
@@ -257,7 +257,7 @@
         <tr><td>Free to start</td><td class="cmp-self yes">✓ Free endpoint + local weights + BYOK</td><td>Free tier</td><td class="no">— Subscription / API</td><td class="yes">✓ BYOK</td></tr>
       </tbody></table></div>
     <p class="cmp-note reveal">Logos are trademarks of their respective owners, shown for identification. Comparison summarized from public documentation — capabilities change fast; check each product's docs.</p>
-    <div class="center-cta reveal"><a class="btn btn-dark" href="#/app">Try Lynx in your browser</a><a class="btn btn-outline" href="#/docs/providers">See all 251 providers</a></div>
+    <div class="center-cta reveal"><button class="btn btn-dark js-download">Download Lynx</button><a class="btn btn-outline" href="#/docs/providers">See all 251 providers</a></div>
   </div>
 
   <!-- Bento features -->
@@ -268,7 +268,7 @@
       <div class="bento-card reveal"><h3>220+ providers — incl. free</h3><p>Frontier APIs, gateways and local models, plus free no-key endpoints and open-weight models that run in your browser. Any OpenAI-compatible endpoint works.</p><a class="card-link" href="#/docs/providers">Browse providers →</a></div>
       <div class="bento-card reveal dark"><h3>Permissions you control</h3><p>Every write is a reviewable diff. Allow once, allow always, or stay in read-only Plan mode.</p><a class="card-link light" href="#/docs/modes-permissions">How permissions work →</a></div>
       <div class="bento-card reveal"><h3>Live preview</h3><p>HTML projects render instantly in-browser as the agent edits — no dev server to start.</p><button class="card-link js-goto-app" data-template="todo">See a live preview →</button></div>
-      <div class="bento-card reveal"><h3>Simulated terminal</h3><p><code>ls</code>, <code>npm run build</code>, <code>git status</code>, <code>grep</code> — a shell that understands your virtual project.</p><a class="card-link" href="#/app">Open terminal →</a></div>
+      <div class="bento-card reveal"><h3>Simulated terminal</h3><p><code>ls</code>, <code>npm run build</code>, <code>git status</code>, <code>grep</code> — a shell that understands your virtual project.</p><button class="card-link js-download">Get the desktop app →</button></div>
       <div class="bento-card reveal"><h3>Sessions &amp; slash commands</h3><p>Parallel sessions like OpenCode, plus <code>/plan</code>, <code>/connect</code>, <code>/export</code> and ⌘K palette.</p><a class="card-link" href="#/docs/slash-commands">All shortcuts →</a></div>
     </div>
   </div>
@@ -293,7 +293,7 @@
     <div class="section-head reveal"><p class="kicker">Free forever</p><h2>AI coding shouldn’t be paywalled.</h2><p>Lynx Code is free — the full workspace, every template, every installer, the CLI. No tiers, no seats, no credit card. Bring your own provider key and pay your provider only for what you actually use — or run a local model and pay nothing at all.</p></div>
     <div class="bento">
       <div class="bento-card reveal"><h3>Full workspace, $0</h3><p>Editor, terminal, live preview, sessions, import/export, all templates and installers. Everything we ship, free.</p></div>
-      <div class="bento-card dark reveal"><h3>No key needed to start</h3><p>Pollinations' free endpoint and Lynx Local open-weight models run with zero setup and zero cost — one click in Providers.</p><a class="card-link light" href="#/app">Start building free →</a></div>
+      <div class="bento-card dark reveal"><h3>No key needed to start</h3><p>Pollinations' free endpoint and Lynx Local open-weight models run with zero setup and zero cost — one click in Providers.</p><button class="card-link light js-download">Download free →</button></div>
       <div class="bento-card reveal"><h3>Your models, your terms</h3><p>251 providers BYOK, custom OpenAI-compatible endpoints, or fully local Ollama/LM Studio. Your keys, your bill, your choice — including $0 local.</p><a class="card-link" href="#/docs/providers">Browse providers →</a></div>
     </div>
   </div>
@@ -337,10 +337,10 @@
       </form>
     </div>
     <div class="download-band reveal">
-      <div><h3>Download Lynx Code</h3><p>Native builds for desktop, plus the web app that needs nothing.</p></div>
+      <div><h3>Download Lynx Code</h3><p>Native builds for every platform — free forever.</p></div>
       <div class="dl-row">
         <button class="btn btn-dark js-download" data-platform="mac">Download for Apple Silicon</button>
-        <button class="btn btn-outline js-download" data-platform="web">Open web app</button>
+        <a class="btn btn-outline" href="#/docs/getting-started">Get started</a>
       </div>
     </div>
   </div>
@@ -352,11 +352,11 @@
     <p class="eyebrow-pill"><span class="pulse-dot"></span> Product overview</p>
     <h1>Meet the<br><span class="hero-em">agent platform.</span></h1>
     <p class="hero-sub">Four surfaces, one harness. Start in the browser in ten seconds, scale to CLI automation and SDK-built agents when you need them.</p>
-    <div class="hero-ctas"><a class="btn btn-dark btn-lg" href="#/app">Open web app</a><a class="btn btn-outline btn-lg" href="#/docs/getting-started">Read the docs</a></div>
+    <div class="hero-ctas"><button class="btn btn-dark btn-lg js-download">Download for desktop</button><a class="btn btn-outline btn-lg" href="#/docs/getting-started">Read the docs</a></div>
   </div>
 
   <div class="section">
-    <div class="alt-row reveal"><div class="alt-text"><p class="kicker">Lynx App · Web</p><h3>Your command center</h3><p>Manage multiple agent sessions in parallel, organize projects, import and export freely. Group conversations, switch between Build and Plan, and preview HTML sites live — all without leaving the tab.</p><ul class="check-list"><li>Virtual filesystem with editor, tabs &amp; search</li><li>Live in-browser preview for HTML projects</li><li>Import folders/zips, export .zip or .lynx.json</li><li>220+ providers + any OpenAI-compatible endpoint</li></ul><a class="btn btn-dark" href="#/app">Launch the workspace</a></div><div class="alt-mock mock-app-lg" aria-hidden="true"><span class="mock-bar"></span><span class="mock-line w70"></span><span class="mock-tool">✎ write_file · src/App.jsx</span><span class="mock-tool">⌕ grep “TODO” · 3 matches</span><span class="mock-tool">›_ npm run build ✓</span><span class="mock-input">Add an FAQ page… <i>↑</i></span></div></div>
+    <div class="alt-row reveal"><div class="alt-text"><p class="kicker">Lynx Desktop</p><h3>Your command center</h3><p>Manage multiple agent sessions in parallel, organize projects, import and export freely. Group conversations, switch between Build and Plan, preview HTML sites live, and dictate prompts with Fire.</p><ul class="check-list"><li>Virtual filesystem with editor, tabs &amp; search</li><li>Live preview for HTML projects</li><li>Import folders/zips, export .zip or .lynx.json</li><li>220+ providers + any OpenAI-compatible endpoint</li></ul><button class="btn btn-dark js-download">Download the desktop app</button></div><div class="alt-mock mock-app-lg" aria-hidden="true"><span class="mock-bar"></span><span class="mock-line w70"></span><span class="mock-tool">✎ write_file · src/App.jsx</span><span class="mock-tool">⌕ grep “TODO” · 3 matches</span><span class="mock-tool">›_ npm run build ✓</span><span class="mock-input">Add an FAQ page… <i>↑</i></span></div></div>
 
     <div class="alt-row flip reveal"><div class="alt-text"><p class="kicker">Lynx CLI</p><h3>Terminal-first, keyboard-native</h3><p>The same loop from your shell. Pipe prompts, run headless, and script agents in CI. Leader-key shortcuts, diffs you can skim, and sessions that persist.</p><div class="code-card"><pre><code>$ lynx run "fix the failing test" --model kimi-k2
   ≣ read_file   test/api.test.js
@@ -388,7 +388,7 @@ await agent.run("Migrate utils.js to TypeScript");</code></pre><button class="co
         <tr><td>220+ providers</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><td>Best for</td><td>Vibe-coding in the browser</td><td>Automation, CI</td><td>Large codebases</td><td>Custom agents</td></tr>
       </tbody></table></div>
-    <div class="center-cta reveal"><a class="btn btn-dark btn-lg" href="#/app">Start in the web app — free</a></div>
+    <div class="center-cta reveal"><button class="btn btn-dark btn-lg js-download">Download Lynx — free</button></div>
   </div>
 </section>
 
@@ -405,7 +405,7 @@ await agent.run("Migrate utils.js to TypeScript");</code></pre><button class="co
       <h1 class="reveal">Just talk.<br><span class="fire-grad">Fire types.</span></h1>
       <p class="fire-sub reveal">The fastest way to prompt Lynx is to say it out loud. Fire listens on-device, cleans up every “um”, and hands your agent a prompt that reads like you typed it at speaking speed — up to <strong>17× faster</strong> than typing.</p>
       <div class="hero-ctas reveal">
-        <a class="btn btn-fire btn-lg" href="#/app">Try Fire in Lynx</a>
+        <button class="btn btn-fire btn-lg js-download">Get Fire on desktop</button>
         <button class="btn btn-fire-outline btn-lg js-download">Download desktop app</button>
       </div>
       <p class="fire-meta reveal">macOS · Windows · Linux desktop engine · on-device · offline dictation</p>
@@ -475,8 +475,8 @@ await agent.run("Migrate utils.js to TypeScript");</code></pre><button class="co
       <div class="bento-card reveal"><h3>⚡ Feels instant</h3><p>Streaming partials land in ~300ms, so dictation feels like typing at speaking speed. 150 wpm in, clean prompts out.</p></div>
       <div class="bento-card reveal"><h3><img class="fire-inline-logo" src="assets/fire-logo.png" alt="" aria-hidden="true"> Everywhere you prompt</h3><p>Fire lives in the Lynx prompt box on desktop — same flame, same cleanup, same one-click send to the agent. No separate app to learn.</p></div>
     </div>
-    <div class="center-cta reveal"><a class="btn btn-fire btn-lg" href="#/app">Use Fire in Lynx now</a><button class="btn btn-fire-outline btn-lg js-download">Get the desktop app</button></div>
-    <p class="fire-fineprint reveal">Fire&rsquo;s live demo above uses your browser&rsquo;s Web Speech API. The desktop apps ship a local MLX/Whisper engine (full offline dictation, system transcription endpoint) — the web page and web workspace use the browser fallback. Free with Lynx, forever.</p>
+    <div class="center-cta reveal"><button class="btn btn-fire btn-lg js-download">Use Fire in the desktop app</button><button class="btn btn-fire-outline btn-lg js-download">Get the desktop app</button></div>
+    <p class="fire-fineprint reveal">Fire&rsquo;s live demo above uses your browser&rsquo;s Web Speech API. The desktop apps ship a local MLX/Whisper engine (full offline dictation, system transcription endpoint) — and Fire activates only in the desktop builds. Free with Lynx, forever.</p>
   </div>
 </section>
 
@@ -499,7 +499,7 @@ await agent.run("Migrate utils.js to TypeScript");</code></pre><button class="co
     <div class="example-grid large" id="exampleGrid"></div>
   </div>
   <div class="section narrow">
-    <div class="cta-band reveal"><div><h2>Have a project already?</h2><p>Import it and ask Lynx for the change you’ve been putting off.</p></div><a class="btn btn-light" href="#/app">Import a project</a></div>
+    <div class="cta-band reveal"><div><h2>Have a project already?</h2><p>Import it and ask Lynx for the change you’ve been putting off.</p></div><button class="btn btn-light js-download">Download to import</button></div>
   </div>
 </section>
 
@@ -509,7 +509,7 @@ await agent.run("Migrate utils.js to TypeScript");</code></pre><button class="co
     <aside class="docs-side">
       <div class="docs-search"><input id="docsSearch" type="search" placeholder="Search docs…  ( / )" aria-label="Search docs"></div>
       <nav id="docsNav" aria-label="Documentation"></nav>
-      <div class="docs-side-cta"><strong>Try it while you read</strong><p>Free no-key models included — Pollinations endpoint + in-browser open weights.</p><a class="btn btn-dark btn-sm" href="#/app">Open web app</a></div>
+      <div class="docs-side-cta"><strong>Free models included</strong><p>Pollinations endpoint, NVIDIA NIM via Lynx, in-browser open weights, and OpenCode Zen free models with your own free key.</p><button class="btn btn-dark btn-sm js-download">Download Lynx</button></div>
     </aside>
     <div class="docs-main">
       <p class="docs-crumb" id="docCrumb">Docs</p>
@@ -526,7 +526,7 @@ await agent.run("Migrate utils.js to TypeScript");</code></pre><button class="co
         <article class="doc-article" data-doc="quickstart" hidden>
           <h1>Quickstart: your first build</h1><p class="doc-lead">From empty tab to a running site in about a minute.</p>
           <ol class="steps">
-            <li><strong>Open the <a href="#/app">web app</a>.</strong> A starter landing page loads, with the file tree on the left and chat in the center.</li>
+            <li><strong>Download and open the Lynx desktop app</strong> (macOS · Windows · Linux). A starter landing page loads, with the file tree on the left and chat in the center.</li>
             <li><strong>Pick a template or import.</strong> Sidebar → Templates (try <em>Snake game</em>), or drag a project folder onto the window.</li>
             <li><strong>Ask.</strong> In Build mode type: <em>“Build a landing page for a coffee brand called Northwind.”</em> Watch the loop: list → write → verify.</li>
             <li><strong>Review.</strong> Each tool call expands to a diff. Nothing writes without your permission policy.</li>
@@ -841,7 +841,7 @@ OLLAMA_ORIGINS="*" ollama serve
 <footer class="site-footer" id="siteFooter">
   <div class="footer-grid">
     <div class="footer-brand"><span class="brand-mark"><svg width="32" height="32" aria-hidden="true"><use href="#lynx-icon"/></svg></span><strong>Lynx Code</strong><p>Experience liftoff with the next-gen agent platform — in your browser.</p></div>
-    <div><h4>Product</h4><a href="#/product">Product overview</a><a href="#/app">Lynx App (web)</a><a href="#/product">Lynx CLI</a><a href="#/product">Lynx IDE</a><a href="#/docs/config">Lynx SDK</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">Fire — voice dictation</a></div>
+    <div><h4>Product</h4><a href="#/product">Product overview</a><a href="#/product">Lynx Desktop</a><a href="#/product">Lynx CLI</a><a href="#/product">Lynx IDE</a><a href="#/docs/config">Lynx SDK</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">Fire — voice dictation</a></div>
     <div><h4>Use cases</h4><a href="#/examples">All examples</a><a href="#/examples">Frontend</a><a href="#/examples">Full-stack</a><a href="#/examples">Migrations</a><a href="#/examples">Testing &amp; QA</a></div>
     <div><h4>Resources</h4><a href="#/docs/getting-started">Documentation</a><a href="#/docs/providers">Providers</a><a href="#/docs/agent-loop">Agent loop</a><a href="#/docs/mcp">MCP servers</a><a href="#/docs/troubleshooting">Support</a></div>
     <div><h4>Company</h4><a href="#/">Blog</a><a href="#/docs/getting-started">Getting started</a><a href="#/docs/security">Security</a><a href="#/docs/security">Privacy</a></div>
@@ -963,7 +963,7 @@ OLLAMA_ORIGINS="*" ollama serve
       <a class="dl-option" href="dist/linux/lynx-code_2.0.0_all.deb" download><strong>Linux · .deb</strong><span>sudo dpkg -i lynx-code_2.0.0_all.deb</span></a>
       <a class="dl-option" href="dist/linux/lynx-code-linux-2.0.0.tar.gz" download><strong>Linux · .tar.gz</strong><span>./install.sh (any distro with Ruby ≥ 2.6)</span></a>
       <button class="dl-option" data-dl="config"><strong>Starter lynx.json</strong><span>Config template</span></button>
-      <a class="dl-option" href="#/app"><strong>Web app — no install</strong><span>lynx.code/app</span></a>
+      <button class="dl-option" data-dl="config"><strong>Starter lynx.json</strong><span>Config template</span></button>
     </div>
   </div>
 </div>
