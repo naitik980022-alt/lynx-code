@@ -26,6 +26,8 @@ function parseRoute(){
 }
 function applyRoute(scrollTop=true){
   const r=parseRoute();
+  // Desktop-only product: the workspace route exists only in packaged builds.
+  if(!window.LYNX_PACKAGED && r.view==="app"){ location.hash="#/"; return; }
   if(window.LYNX_PACKAGED && r.view!=="app"){ location.hash="#/app"; return; }
   const wasApp=currentView==="app";
   $$(".view").forEach(v=>{ const on=v.dataset.view===r.view; v.hidden=!on; v.classList.toggle("active",on); });
@@ -44,8 +46,14 @@ function applyRoute(scrollTop=true){
 }
 window.addEventListener("hashchange",()=>applyRoute(true));
 
-function gotoExample(ex){ pending.example=ex; if(currentView==="app"){ applyRoute(false); } else location.hash="#/app"; }
-function gotoTemplate(key){ pending.template=key; if(currentView==="app"){ applyRoute(false); } else location.hash="#/app"; }
+function gotoExample(ex){
+  if(window.LYNX_PACKAGED){ pending.example=ex; applyRoute(false); }
+  else { toast("Examples open in the desktop app — download Lynx to try them."); openModalById("downloadModal"); }
+}
+function gotoTemplate(key){
+  if(window.LYNX_PACKAGED){ pending.template=key; applyRoute(false); }
+  else { toast("Templates live in the desktop app — download Lynx to use them."); openModalById("downloadModal"); }
+}
 
 /* ---------- reveal ---------- */
 let revealObs=null;
@@ -125,7 +133,7 @@ function showBuilder(key){
   const d=BUILDERS[key];
   $("#builderPanel").innerHTML='<div class="builder-text"><h3>'+d.title+'</h3><p>'+d.body+'</p><button class="btn btn-dark" id="builderCta">'+d.cta[1]+'</button></div><div class="builder-visual">'+d.visual.map(l=>"<span>"+l+"</span>").join("")+"</div>";
   const ex=LYNX.examples.find(e=>e.id===d.cta[0]);
-  $("#builderCta").onclick=()=>{ if(ex) gotoExample(ex); else location.hash="#/app"; };
+  $("#builderCta").onclick=()=>{ if(ex) gotoExample(ex); else if(window.LYNX_PACKAGED) location.hash="#/app"; else openModalById("downloadModal"); };
 }
 
 /* ---------- examples ---------- */
@@ -186,7 +194,7 @@ function docsSearch(q){
 
 /* ---------- downloads ---------- */
 function downloadAsset(kind){
-  const bash=(args)=>"#!/usr/bin/env bash\n# Lynx Code installer ("+args+")\nset -e\necho \"Installing Lynx Code CLI for "+args+"…\"\nnpm install -g @lynx/cli || curl -fsSL https://lynx.code/install | bash\necho \"✓ Lynx installed. Run: lynx pair  (or open the web app — no install needed)\"\n";
+  const bash=(args)=>"#!/usr/bin/env bash\n# Lynx Code installer ("+args+")\nset -e\necho \"Installing Lynx Code CLI for "+args+"…\"\nnpm install -g @lynx/cli || curl -fsSL https://lynx.code/install | bash\necho \"✓ Lynx installed. Run: lynx open  (launches the desktop workspace)\"\n";
   const ps="# Lynx Code installer (Windows)\nWrite-Host \"Installing Lynx Code CLI…\"\nnpm install -g @lynx/cli\nWrite-Host \"✓ Run: lynx pair\"\n";
   const cfg=JSON.stringify({"$schema":"https://lynx.code/config.json","model":"openrouter/moonshotai/kimi-k2-instruct","default_agent":"build","permissions":"ask","mcp":{"servers":{}}},null,2);
   if(kind==="config"){ LYNX.downloadBlob(new Blob([cfg],{type:"application/json"}),"lynx.json"); toast("Downloaded starter lynx.json"); return; }
@@ -203,7 +211,7 @@ function bindModals(){
   $$(".modal-backdrop").forEach(b=>{ b.onclick=()=>{ const m=b.closest(".modal"); if(m) closeModalById(m.id); }; });
   $$(".js-open-shortcuts").forEach(b=>b.onclick=()=>openModalById("shortcutsModal"));
   $$(".js-goto-app").forEach(b=>b.onclick=()=>gotoTemplate(b.dataset.template||"landing"));
-  $$(".js-download").forEach(b=>b.onclick=()=>{ if(b.dataset.platform==="web"){ location.hash="#/app"; } else openModalById("downloadModal"); });
+  $$(".js-download").forEach(b=>b.onclick=()=>openModalById("downloadModal"));
   $$("[data-dl]").forEach(b=>b.onclick=()=>{ downloadAsset(b.dataset.dl); closeModalById("downloadModal"); });
   $$("[data-copy]").forEach(b=>b.onclick=async()=>{
     const text=b.dataset.copy;
@@ -308,7 +316,7 @@ function initFirePage(){
     if(window.LYNX && LYNX.ws && LYNX.ws.setPrompt){
       location.hash="#/app";
       setTimeout(()=>{ try{ LYNX.ws.setPrompt(clean); }catch(e){} }, 350);
-      toast("Sent to Lynx — press Send when ready.");
+      toast("Sent to the desktop workspace — press Send when ready.");
     }
   };
 }
