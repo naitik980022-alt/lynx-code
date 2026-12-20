@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DOOM CODE logo">
+  <title>DOOM CODE</title>
+  <defs>
+    <linearGradient id="doomMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8570"/><stop offset=".45" stop-color="#565e4c"/>
+      <stop offset=".55" stop-color="#454c3d"/><stop offset="1" stop-color="#2e3428"/>
+    </linearGradient>
+    <linearGradient id="doomGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8c97a"/><stop offset=".5" stop-color="#c19a3f"/><stop offset="1" stop-color="#8f6f24"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0a0c08"/>
+  <!-- hood / cloak -->
+  <path fill="#23281e" d="M32 3 L50 9 L54 30 L48 54 L32 61 L16 54 L10 30 L14 9 Z"/>
+  <!-- face plate -->
+  <path fill="url(#doomMetal)" d="M32 12 L44 16 L46 30 L41 50 L32 55 L23 50 L18 30 L20 16 Z"/>
+  <!-- center ridge -->
+  <path fill="#39402f" d="M30.6 12.5 L33.4 12.5 L33 52 L31 52 Z"/>
+  <!-- brow plate -->
+  <path fill="url(#doomGold)" d="M20 24 L29 26.4 L29 28.6 L20.4 27.4 Z"/>
+  <path fill="url(#doomGold)" d="M44 24 L35 26.4 L35 28.6 L43.6 27.4 Z"/>
+  <!-- eye slits -->
+  <path fill="#ffb000" d="M21.4 30.6 L28.4 31.8 L28 33.6 L21.8 32.8 Z"/>
+  <path fill="#ffb000" d="M42.6 30.6 L35.6 31.8 L36 33.6 L42.2 32.8 Z"/>
+  <!-- nose slots -->
+  <path fill="#1d2117" d="M30.2 38.4 L33.8 38.4 L33.4 43.4 L30.6 43.4 Z"/>
+  <!-- mouth grille -->
+  <path fill="#1d2117" d="M26 47.4 L38 47.4 L37.2 50.4 L26.8 50.4 Z"/>
+  <path fill="#454c3d" d="M29 47.4 L29.3 50.4 L27.6 50.4 L27.4 47.4 Z"/>
+  <path fill="#454c3d" d="M31.2 47.4 L31.4 50.4 L29.8 50.4 L29.6 47.4 Z"/>
+  <path fill="#454c3d" d="M33.4 47.4 L33.6 50.4 L32 50.4 L31.8 47.4 Z"/>
+  <path fill="#454c3d" d="M35.6 47.4 L35.8 50.4 L34.2 50.4 L34 47.4 Z"/>
+</svg>
