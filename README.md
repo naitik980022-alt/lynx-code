@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>Experience liftoff with the next-gen agent platform.</strong><br>
-  The fully functional AI coding agent that runs in your browser — free forever, no paywall.
+  The fully functional AI coding agent — free forever, download for macOS · Windows · Linux.
 </p>
 
 <p align="center">
   <a href="https://naitik980022-alt.github.io/lynx-code/"><img alt="Live site" src="https://img.shields.io/badge/🌐_Live_site-lynx--code-black?style=for-the-badge"></a>
-  <a href="https://naitik980022-alt.github.io/lynx-code/#/app"><img alt="Open web app" src="https://img.shields.io/badge/Open_web_app-0a0a0a?style=for-the-badge"></a>
+  <a href="#download"><img alt="Download Lynx" src="https://img.shields.io/badge/Download-Lynx_Code-0a0a0a?style=for-the-badge"></a>
   <a href="dist/macos/LynxCode.dmg"><img alt="Download for macOS" src="https://img.shields.io/badge/macOS-.dmg-0a0a0a?style=for-the-badge"></a>
   <a href="dist/windows/LynxCode-Windows.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-.zip-0a0a0a?style=for-the-badge"></a>
   <a href="dist/linux/lynx-code_2.0.0_all.deb"><img alt="Download for Linux" src="https://img.shields.io/badge/Linux-.deb-0a0a0a?style=for-the-badge"></a>
@@ -37,11 +37,11 @@ python3 -m http.server 8000
 - **Landing page** — Antigravity-inspired hero, product surfaces (App / CLI / IDE / SDK),
   agent-loop section, builder tabs, comparison vs Antigravity/Claude Code/OpenCode,
   examples, blog, FAQ, newsletter.
-- **Workspace (`#/app`)** — file tree, editor with syntax highlighting, simulated terminal,
+- **Desktop workspace** (in every download; runs locally, nothing hosted) — file tree, editor with syntax highlighting, simulated terminal,
   live HTML preview, sessions, slash commands, ⌘K palette, ⌘P quick-open.
   - Import: drag & drop folders/zips, file picker, `.lynx.json`.
   - Export: `.zip` (real ZIP writer) or `.lynx.json`.
-  - Projects persist in your browser's localStorage.
+  - Projects persist locally on your machine.
   - **Web search**: keyless sources (DuckDuckGo/Wikipedia/GitHub) plus `web_search`/`web_fetch`
     agent tools, or an optional Tavily/Brave key in Settings.
 - **Agent** — OpenCode core loop (observe → plan → act → verify) as real tool calls:
@@ -50,7 +50,7 @@ python3 -m http.server 8000
   - **Free, no key**: Pollinations endpoint (open-weight models) or Lynx Local
     (SmolLM2/Qwen running in-browser via Transformers.js).
   - **Real mode**: connect any of 251 providers in the directory, any OpenAI-compatible
-    endpoint, or local Ollama/LM Studio/vLLM/LiteLLM. Keys stay in your browser.
+    endpoint, or local Ollama/LM Studio/vLLM/LiteLLM. Keys stay on your machine. Free models included: Pollinations + Lynx Local + NVIDIA NIM (via Lynx proxy) with no key, and OpenCode Zen / GitHub Models free tiers with your own free key.
   - Build/Plan modes with permission diffs (allow once / always / deny).
 - **Docs (`#/docs/...`)** — getting started, agent loop, permissions, providers,
   web search & no-key models, custom endpoints, local models, `lynx.json`, MCP,
