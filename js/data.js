@@ -2,7 +2,8 @@
 window.LYNX = window.LYNX || {};
 
 const CURATED_PROVIDERS = [
-  { id:"pollinations", name:"Pollinations — free, no key", baseUrl:"https://text.pollinations.ai/openai", models:["openai","openai-fast","openai-large"], free:true },
+  { id:"pollinations", name:"Pollinations — free, no key", baseUrl:"https://text.pollinations.ai/openai", models:["openai","openai-fast"], free:true },
+  { id:"opencode-zen", name:"OpenCode Zen — free models (own free key)", baseUrl:"https://opencode.ai/inference/openai/v1", models:["big-pickle","deepseek-v4.1-flash-free","mimo-v2.6-flash-free","nemotron-3.5-lightning-free","nemotron-3.5-super-vl-free","glm-5.3-flash-free","qwen3.6-plus-free","laguna-s-2.1-free","muse-ember-1.1-free","hy4-flash-free","tidepool-alpha-free","iceman-free","flint-v1.1-free","subq-savant-1.4-free"], free:true, requiresOwnKey:true },
   { id:"lynx-local", name:"Lynx Local — open weights in your browser", baseUrl:"", models:["SmolLM2-360M-Instruct (in-browser)","Qwen2.5-0.5B-Instruct (in-browser)"], local:true },
   { id:"nvidia", name:"NVIDIA NIM — free via Lynx", baseUrl:"https://integrate.api.nvidia.com/v1", proxyUrl:"https://lynx-nim-proxy.lynxcodeproxy.workers.dev/v1", models:["mistralai/mistral-large-4-1t-a52b","moonshotai/kimi-k3.1-pro","minimaxai/minimax-m3.1-flash","poolside/laguna-xs-2.1","nvidia/nemotron-3-ultra-550b-a55b","thinkingmachines/inkling-2-small","stepfun-ai/step-5-preview","bigcode/starcoder2-15b"], free:true, sharedKey:"" },
   { id:"openai", name:"OpenAI", baseUrl:"https://api.openai.com/v1", models:["gpt-5-codex","gpt-5","gpt-5-mini","gpt-4o","gpt-4o-mini","o4-mini"] },
@@ -22,7 +23,7 @@ const CURATED_PROVIDERS = [
   { id:"zai", name:"Z.AI (GLM)", baseUrl:"https://api.z.ai/api/paas/v4", models:["glm-4.6","glm-4.5-air"] },
   { id:"minimax", name:"MiniMax", baseUrl:"https://api.minimax.io/v1", models:["MiniMax-M2","MiniMax-M1"] },
   { id:"perplexity", name:"Perplexity", baseUrl:"https://api.perplexity.ai", models:["sonar","sonar-pro","sonar-reasoning-pro"] },
-  { id:"github", name:"GitHub Models", baseUrl:"https://models.github.ai/inference", models:["openai/gpt-4o","openai/gpt-5","anthropic/claude-sonnet-4.5"] },
+  { id:"github", name:"GitHub Models — free tier (own PAT)", baseUrl:"https://models.github.ai/inference", models:["openai/gpt-4o-mini","openai/gpt-4o","deepseek/deepseek-v3-0324","meta/llama-3.3-70b-instruct","microsoft/phi-4"], free:true, requiresOwnKey:true },
   { id:"huggingface", name:"Hugging Face", baseUrl:"https://router.huggingface.co/v1", models:["moonshotai/Kimi-K2-Instruct","Qwen/Qwen3-Coder-480B-A35B-Instruct","deepseek-ai/DeepSeek-V3.1"] },
   { id:"cloudflare", name:"Cloudflare Workers AI", baseUrl:"https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1", models:["@cf/moonshotai/kimi-k2-instruct","@cf/qwen/qwen3-30b-a3b-fp8"] },
   { id:"azure", name:"Azure OpenAI", baseUrl:"https://{resource}.openai.azure.com/openai/v1", models:["gpt-5","gpt-4o","gpt-4o-mini"] },
