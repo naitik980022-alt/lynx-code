@@ -155,3 +155,10 @@ body.doom-mode .hl-k{color:#e8c97a}
 body.doom-mode .hl-s{color:#ffb000}
 body.doom-mode .hl-c{color:#6d7959}
 @media (max-width:760px){.doom-banner-inner{flex-direction:column;text-align:center}.doom-banner p{margin-inline:auto}}
+
+/* Provider belt (marquee): names are hard-coded near-black in the base theme —
+   on Doom's black ground they vanished. Force light, readable labels here. */
+body.doom-mode .marquee-track span{color:#eef0dd;opacity:.95}
+body.doom-mode .marquee-track .mq-item{color:#eef0dd;opacity:1}
+body.doom-mode .marquee-label{color:#a8b394}
+body.doom-mode .marquee-track .mq-item img{background:#0d1009;border:1px solid rgba(216,178,90,.35);padding:2px}
