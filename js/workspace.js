@@ -517,7 +517,7 @@ function renderProviders(q){
   const all=LYNX.providers.filter(p=>!q||p.name.toLowerCase().includes(q)||p.id.includes(q));
   list.innerHTML = all.map(p=>{
     const logoSrc = p.id === "lynx-local" ? "assets/lynx-icon.svg" : "assets/providers/" + p.id + ".png";
-    const freeTag = p.free ? ' <span class="free-badge">FREE · NO KEY</span>' : (p.local ? ' <span class="free-badge">OPEN WEIGHTS · IN-BROWSER</span>' : "");
+    const freeTag = p.requiresOwnKey ? ' <span class="free-badge">FREE TIER · OWN KEY</span>' : p.free ? ' <span class="free-badge">FREE · NO KEY</span>' : (p.local ? ' <span class="free-badge">OPEN WEIGHTS · IN-BROWSER</span>' : "");
     const avatar = p.extended
       ? '<span class="prov-avatar">'+esc(initials(p.name))+'</span>'
       : '<span class="prov-avatar has-logo"><span class="prov-init">'+esc(initials(p.name))+'</span><img class="prov-logo" src="'+logoSrc+'" alt="'+esc(p.name)+' logo" loading="lazy" onerror="this.remove()"></span>';
@@ -538,6 +538,9 @@ function syncProviderFormState(){
   } else if(selectedProvider.sharedKey !== undefined){
     if(base) base.disabled=false;
     if(note){ note.style.display=""; note.textContent="Free via Lynx — requests route through Lynx's NVIDIA proxy, no API key needed. (Paste your own key above to use your own quota instead.)"; }
+  } else if(selectedProvider.requiresOwnKey){
+    if(base) base.disabled=false;
+    if(note){ note.style.display=""; note.textContent="OpenCode Zen free tier — sign in at opencode.ai/console (free), create a key, paste it above. Every model here is $0 on the free tier (rate-limited); no card and no cost to you. Lynx uses the standard chat endpoint — if a model says it only works inside OpenCode, pick another free model or use OpenCode's own client for that one."; }
   } else if(selectedProvider.free){
     if(note){ note.style.display=""; note.textContent="Free endpoint — no API key required. (An optional Pollinations key raises rate limits; paste one above if you have it.)"; }
   } else if(note){ note.style.display="none"; }
