@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lynx Code — The agent-first coding workspace in your browser</title>
-<meta name="description" content="Lynx Code is a fully-functional AI coding agent that runs in your browser. Import or export projects, connect 251 LLM providers (incl. OpenCode Zen free models) or any OpenAI-compatible endpoint, and vibe-code with a visible agent loop. Available for macOS, Windows and Linux.">
+<meta name="description" content="Lynx Code is a fully-functional AI coding agent that runs in your browser. Import or export projects, connect 250 LLM providers (incl. OpenCode Zen free models) or any OpenAI-compatible endpoint, and vibe-code with a visible agent loop. Available for macOS, Windows and Linux.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lynx Code — The agent-first coding workspace in your browser">
-<meta property="og:description" content="Free forever. 251 providers, in-browser open-weight models, web search, live preview, and real installers for macOS, Windows & Linux.">
+<meta property="og:description" content="Free forever. 267 providers, in-browser open-weight models, web search, live preview, and real installers for macOS, Windows & Linux.">
 <meta property="og:url" content="https://naitik980022-alt.github.io/lynx-code/">
 <meta property="og:image" content="https://naitik980022-alt.github.io/lynx-code/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lynx Code — The agent-first coding workspace in your browser">
-<meta name="twitter:description" content="Free forever. 251 providers, in-browser open-weight models, web search, and installers for every platform.">
+<meta name="twitter:description" content="Free forever. 267 providers, in-browser open-weight models, web search, and installers for every platform.">
 <meta name="twitter:image" content="https://naitik980022-alt.github.io/lynx-code/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/lynx-icon.svg">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/glass.css">
 <link rel="stylesheet" href="css/fire.css">
+<link rel="stylesheet" href="css/doom.css">
 <link rel="stylesheet" href="css/workspace.css">
 </head>
 <body>
@@ -47,6 +48,18 @@
     <symbol id="lynx-mark" viewBox="0 0 64 64">
       <path fill-rule="evenodd" fill="currentColor" d="M8 3 L14 24 L6 38 L15 44 L20 55 L32 61 L44 55 L49 44 L58 38 L50 24 L56 3 L37 16 L32 12 L27 16 Z M21 34 L29.5 31.5 L28.5 36.5 L22 37.5 Z M43 34 L34.5 31.5 L35.5 36.5 L42 37.5 Z"/>
     </symbol>
+    <symbol id="doom-mask" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#0a0c08"/>
+      <path fill="#23281e" d="M32 3 L50 9 L54 30 L48 54 L32 61 L16 54 L10 30 L14 9 Z"/>
+      <path fill="#565e4c" d="M32 12 L44 16 L46 30 L41 50 L32 55 L23 50 L18 30 L20 16 Z"/>
+      <path fill="#39402f" d="M30.6 12.5 L33.4 12.5 L33 52 L31 52 Z"/>
+      <path fill="#c19a3f" d="M20 24 L29 26.4 L29 28.6 L20.4 27.4 Z"/>
+      <path fill="#c19a3f" d="M44 24 L35 26.4 L35 28.6 L43.6 27.4 Z"/>
+      <path fill="#ffb000" d="M21.4 30.6 L28.4 31.8 L28 33.6 L21.8 32.8 Z"/>
+      <path fill="#ffb000" d="M42.6 30.6 L35.6 31.8 L36 33.6 L42.2 32.8 Z"/>
+      <path fill="#1d2117" d="M30.2 38.4 L33.8 38.4 L33.4 43.4 L30.6 43.4 Z"/>
+      <path fill="#1d2117" d="M26 47.4 L38 47.4 L37.2 50.4 L26.8 50.4 Z"/>
+    </symbol>
     <symbol id="lynx-icon" viewBox="0 0 64 64">
       <rect width="64" height="64" rx="15" fill="#0a0a0a"/>
       <path fill-rule="evenodd" fill="#ffffff" d="M8 3 L14 24 L6 38 L15 44 L20 55 L32 61 L44 55 L49 44 L58 38 L50 24 L56 3 L37 16 L32 12 L27 16 Z M21 34 L29.5 31.5 L28.5 36.5 L22 37.5 Z M43 34 L34.5 31.5 L35.5 36.5 L42 37.5 Z"/>
@@ -63,7 +76,7 @@
 
 <!-- ============ SITE HEADER ============ -->
 <header class="site-header" id="siteHeader">
-  <div class="announce"><a href="#/docs/providers">New · 251 providers incl. OpenCode Zen free models <span>Connect any model →</span></a></div>
+  <div class="announce"><a href="#/docs/providers">New · 267 providers incl. OpenCode Zen free models <span>Connect any model →</span></a></div>
   <div class="nav-wrap">
     <a class="brand" href="#/" aria-label="Lynx Code home">
       <span class="brand-mark"><svg width="28" height="28" aria-hidden="true"><use href="#lynx-icon"/></svg></span>
@@ -104,15 +117,31 @@
       <a class="nav-link fire-nav" href="#/fire"><img class="fire-nav-logo" src="assets/fire-logo.png" alt="" aria-hidden="true"> Fire</a>
     </nav>
     <div class="nav-actions">
+      <button class="doom-toggle" id="doomToggle" type="button" aria-pressed="false" title="Switch to DOOM CODE mode">
+        <img id="doomToggleLogo" src="assets/doom-logo.svg" alt="" aria-hidden="true">
+        <span id="doomToggleText">DOOM CODE</span><span class="doom-state" id="doomToggleState">OFF</span>
+      </button>
       <button class="btn btn-ghost js-download">Download</button>
       <button class="btn btn-dark js-download">Download</button>
       <button class="hamburger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#/product">Products</a><a href="#/examples">Use cases</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">Fire — voice dictation</a><a href="#/docs/getting-started">Docs</a><button class="js-download" style="background:none;border:0;font:inherit;font-weight:600;padding:12px 4px;text-align:left;cursor:pointer">Download</button>
+    <a href="#/product">Products</a><a href="#/examples">Use cases</a><a href="#/" data-goto-compare>Compare</a><a href="#/fire">Fire — voice dictation</a><a href="#/docs/getting-started">Docs</a><button class="js-download" style="background:none;border:0;font:inherit;font-weight:600;padding:12px 4px;text-align:left;cursor:pointer">Download</button><button class="js-doom-toggle" style="background:none;border:0;font:inherit;font-weight:600;padding:12px 4px;text-align:left;cursor:pointer;color:#8a6d2c">☠ DOOM CODE mode</button>
   </div>
 </header>
+
+<!-- DOOM CODE mode banner (shown only in doom mode) -->
+<div class="doom-banner" id="doomBanner" role="region" aria-label="DOOM CODE mode announcement">
+  <div class="doom-banner-inner">
+    <img class="doom-banner-logo" src="assets/doom-logo.svg" alt="DOOM CODE armored mask logo">
+    <div>
+      <p class="doom-kicker">Limited event · DOOMSDAY</p>
+      <h2>Welcome to <span class="doom-word">DOOM CODE</span></h2>
+      <p>The site has fallen — gloriously. Armor-green, brass and ember amber take over: logo, palette, workspace, everything. Prefer the old world? Flip the switch back to Lynx Code.</p>
+    </div>
+  </div>
+</div>
 
 <main id="main">
 
@@ -237,7 +266,7 @@
 
   <!-- Comparison -->
   <div class="section" id="compare">
-    <div class="section-head reveal"><p class="kicker">Compare</p><h2>Lynx vs the field.</h2><p>Antigravity, Claude Code and OpenCode are excellent — Lynx exists for the gap between them: a full agent workspace that starts in a browser tab, with your choice of 251 providers. Based on public docs, December 2026.</p></div>
+    <div class="section-head reveal"><p class="kicker">Compare</p><h2>Lynx vs the field.</h2><p>Antigravity, Claude Code and OpenCode are excellent — Lynx exists for the gap between them: a full agent workspace that starts in a browser tab, with your choice of 267 providers. Based on public docs, December 2026.</p></div>
     <div class="table-wrap reveal"><table class="compare-table cmp">
       <thead><tr>
         <th scope="col">What matters</th>
@@ -248,7 +277,7 @@
       </tr></thead>
       <tbody>
         <tr><td>Zero-install start</td><td class="cmp-self yes">✓ Desktop app, one download</td><td>Web app + desktop</td><td class="no">— Terminal install</td><td>Web via <code>pair</code> link</td></tr>
-        <tr><td>Model choice</td><td class="cmp-self yes">✓ 251 providers + any OpenAI-compatible</td><td>Gemini-first</td><td>Claude-first</td><td>75+ providers (models.dev)</td></tr>
+        <tr><td>Model choice</td><td class="cmp-self yes">✓ 267 providers + any OpenAI-compatible</td><td>Gemini-first</td><td>Claude-first</td><td>75+ providers (models.dev)</td></tr>
         <tr><td>Bring your own key</td><td class="cmp-self yes">✓</td><td>Via AI Studio</td><td>API key or subscription</td><td class="yes">✓</td></tr>
         <tr><td>Import / export in the UI</td><td class="cmp-self yes">✓ Drag-drop, .zip, .lynx.json</td><td class="no">— Local folders</td><td class="no">— Local filesystem</td><td class="no">— Local filesystem</td></tr>
         <tr><td>Live preview in-app</td><td class="cmp-self yes">✓ HTML renders as you chat</td><td>Browser-in-the-loop</td><td class="no">—</td><td class="no">—</td></tr>
@@ -257,7 +286,7 @@
         <tr><td>Free to start</td><td class="cmp-self yes">✓ Free endpoint + local weights + BYOK</td><td>Free tier</td><td class="no">— Subscription / API</td><td class="yes">✓ BYOK</td></tr>
       </tbody></table></div>
     <p class="cmp-note reveal">Logos are trademarks of their respective owners, shown for identification. Comparison summarized from public documentation — capabilities change fast; check each product's docs.</p>
-    <div class="center-cta reveal"><button class="btn btn-dark js-download">Download Lynx</button><a class="btn btn-outline" href="#/docs/providers">See all 251 providers</a></div>
+    <div class="center-cta reveal"><button class="btn btn-dark js-download">Download Lynx</button><a class="btn btn-outline" href="#/docs/providers">See all 267 providers</a></div>
   </div>
 
   <!-- Bento features -->
@@ -294,7 +323,7 @@
     <div class="bento">
       <div class="bento-card reveal"><h3>Full workspace, $0</h3><p>Editor, terminal, live preview, sessions, import/export, all templates and installers. Everything we ship, free.</p></div>
       <div class="bento-card dark reveal"><h3>No key needed to start</h3><p>Pollinations' free endpoint and Lynx Local open-weight models run with zero setup and zero cost — one click in Providers.</p><button class="card-link light js-download">Download free →</button></div>
-      <div class="bento-card reveal"><h3>Your models, your terms</h3><p>251 providers BYOK, custom OpenAI-compatible endpoints, or fully local Ollama/LM Studio. Your keys, your bill, your choice — including $0 local.</p><a class="card-link" href="#/docs/providers">Browse providers →</a></div>
+      <div class="bento-card reveal"><h3>Your models, your terms</h3><p>267 providers BYOK, custom OpenAI-compatible endpoints, or fully local Ollama/LM Studio. Your keys, your bill, your choice — including $0 local.</p><a class="card-link" href="#/docs/providers">Browse providers →</a></div>
     </div>
   </div>
 
@@ -308,7 +337,7 @@
   <div class="section narrow">
     <div class="section-head reveal"><h2>Questions, answered</h2></div>
     <div class="faq-list reveal">
-      <details open><summary>Do I need an API key to try Lynx?</summary><p>No. Connect the free Pollinations endpoint or Lynx Local (open weights running in your browser) — both work with no key at all. Add any of 251 providers whenever you want a frontier model doing the reasoning.</p></details>
+      <details open><summary>Do I need an API key to try Lynx?</summary><p>No. Connect the free Pollinations endpoint or Lynx Local (open weights running in your browser) — both work with no key at all. Add any of 267 providers whenever you want a frontier model doing the reasoning.</p></details>
       <details><summary>Which models can I use?</summary><p>Any of the 220+ providers in the directory, any OpenAI-compatible endpoint you type in, and local models via Ollama, LM Studio, vLLM or LiteLLM. Keys stay in your browser.</p></details>
       <details><summary>Where do my files live?</summary><p>In your browser’s local storage. Import a folder or zip, edit, then export a .zip or .lynx.json at any time. Lynx has no server copy of your code.</p></details>
       <details><summary>Can the agent run my React or Node project?</summary><p>HTML projects preview live in-browser. For React/Vite/Python, export the project and run it locally — the agent still writes and verifies the code structure in the workspace.</p></details>
@@ -607,7 +636,7 @@ npm run dev</code></pre><button class="copy-btn" data-copy="unzip my-project.zip
         <article class="doc-article" data-doc="providers" hidden>
           <h1>Providers (220+)</h1><p class="doc-lead">Lynx speaks the OpenAI Chat Completions API, so the directory is really a directory of <em>endpoints + models</em>. Curated providers ship verified base URLs; the long tail connects with your endpoint.</p>
           <h2>Connect in 30 seconds</h2><ol class="steps"><li>Workspace → <strong>Providers</strong> (or <code>/connect</code>).</li><li>Search (try “openrouter”, “kimi”, “ollama”), select a provider.</li><li>Paste your API key, pick a model, <strong>Test</strong>, then <strong>Connect</strong>.</li></ol>
-          <h2>Featured providers</h2><p>OpenAI · Anthropic · Google Gemini · xAI · DeepSeek · OpenRouter · Groq · Mistral · Together · Fireworks · Cerebras · Cohere · Moonshot Kimi · Qwen · Z.AI · MiniMax · GitHub Models · Hugging Face · Cloudflare · Azure OpenAI · AWS Bedrock · Ollama · LM Studio · vLLM · LiteLLM — and 190+ more in the directory.</p>
+          <h2>Featured providers</h2><p>OpenAI · Anthropic · Google Gemini · xAI · DeepSeek · OpenRouter · Groq · Mistral · Together · Fireworks · Cerebras · Cohere · Moonshot Kimi · Qwen · Z.AI · MiniMax · Hugging Face · Cloudflare · Azure OpenAI · AWS Bedrock · Ollama · LM Studio · vLLM · LiteLLM — and 190+ more in the directory.</p>
           <p><strong>NVIDIA NIM — free via Lynx:</strong> a shared Lynx key is built in, so NIM’s best free endpoints work with zero setup: Kimi K3.1 Pro, Mistral Large 4, MiniMax M3.1 Flash, Poolside Laguna (coding), Nemotron 3 Ultra, Gemma 3 and more. Free endpoints are queue-limited (Kimi is often overloaded — Mistral/MiniMax are steadier), and NVIDIA sends no CORS headers, so Lynx routes requests through a free Cloudflare proxy Worker (key held as a server-side secret) on the web, and through its local server on desktop/CLI.</p>
           <div class="doc-logo-grid" id="docProviderLogos" aria-label="Featured provider logos"></div>
           <p class="mut" style="font-size:12px">Logos are trademarks of their respective owners, shown for identification.</p>
