@@ -1,0 +1,157 @@
+/* DOOM CODE mode — Doctor-Doom-inspired theme for the Lynx site.
+   Palette: black-green armor, gunmetal, brass/gold, amber eye-glow.
+   Original artwork only (assets/doom-logo.svg, assets/doom-banner.png) —
+   no Marvel trade dress is reproduced. Toggled via body.doom-mode. */
+
+/* announced banner (the meta "DOOMSDAY" strip under the header) */
+.doom-banner{
+  display:none;position:relative;overflow:hidden;
+  background:#060805 url("../assets/doom-banner.png") center 38%/cover no-repeat;
+  border-bottom:2px solid rgba(216,178,90,.55);
+  box-shadow:inset 0 -30px 60px rgba(0,0,0,.75),0 18px 50px rgba(0,0,0,.5);
+}
+body.doom-mode .doom-banner{display:block}
+.doom-banner-inner{
+  max-width:1280px;margin:0 auto;padding:26px 28px 22px;display:flex;gap:26px;align-items:center;
+}
+.doom-banner img.doom-banner-logo{width:88px;height:88px;border-radius:18px;flex:none;box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1px rgba(216,178,90,.35)}
+.doom-banner h2{margin:0;font-size:clamp(22px,3.4vw,36px);letter-spacing:.02em;color:#e8c97a;font-weight:900}
+.doom-banner h2 .doom-word{color:#ffb000;text-shadow:0 0 22px rgba(255,176,0,.55)}
+.doom-banner p{margin:6px 0 0;color:#b9bfa5;font-size:14.5px;line-height:1.6;max-width:640px}
+.doom-banner .doom-kicker{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#8fa07a;margin:0 0 6px}
+
+/* toggle switch */
+.doom-toggle{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(216,178,90,.5);
+  background:linear-gradient(180deg,#1c2015,#0d1009);color:#e8c97a;border-radius:999px;
+  padding:8px 14px 8px 8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(232,201,122,.25),0 10px 26px rgba(0,0,0,.35);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s;
+}
+.doom-toggle:active{transform:scale(.94)}
+.doom-toggle img{width:22px;height:22px;border-radius:7px;display:block}
+.doom-toggle .doom-state{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#ffb000;border:1px solid rgba(255,176,0,.45);border-radius:99px;padding:2px 8px}
+body.doom-mode .doom-toggle{background:linear-gradient(180deg,#2c331d,#12160c);color:#ffb000}
+
+/* ---------- the mode itself ---------- */
+body.doom-mode{
+  --ink:#dfe3cf; --ink2:#c3c9ad; --mut:#93a07c; --faint:#6d7959;
+  --line:rgba(216,178,90,.20); --line2:rgba(216,178,90,.34);
+  --bg:#070905; --soft:#0d1009; --soft2:#141a0e;
+  background:#070905;color:#dfe3cf;
+  transition:background .5s ease,color .5s ease;
+}
+body.doom-mode ::selection{background:#ffb000;color:#000}
+body.doom-mode .site-header{
+  background:linear-gradient(180deg,rgba(16,20,11,.92),rgba(10,13,7,.88));
+  border-bottom:1px solid rgba(216,178,90,.4);
+  box-shadow:inset 0 -1px 0 rgba(232,201,122,.18),0 14px 40px rgba(0,0,0,.5);
+}
+body.doom-mode .announce{background:linear-gradient(180deg,#3a2d08,#241b03)}
+body.doom-mode .announce a{color:#e8c97a}
+body.doom-mode .brand-name{color:#e8c97a}
+body.doom-mode .brand-name em{color:#93a07c}
+body.doom-mode .nav-link{color:#dfe3cf}
+body.doom-mode .nav-link:hover{background:rgba(232,201,122,.10)}
+body.doom-mode .nav-item .drop{
+  background:linear-gradient(165deg,rgba(24,29,17,.96),rgba(11,13,7,.94));
+  border:1px solid rgba(216,178,90,.35);
+  box-shadow:inset 0 1px 0 rgba(232,201,122,.18),0 28px 70px rgba(0,0,0,.7);
+}
+body.doom-mode .drop a{color:#dfe3cf}
+body.doom-mode .drop a:hover{background:rgba(255,176,0,.12)}
+body.doom-mode .liquid-blob{background:linear-gradient(180deg,#e8c97a,#9a7a2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.5)}
+body.doom-mode .btn-dark{background:linear-gradient(180deg,#3d4650,#171b12);border:1px solid rgba(216,178,90,.45);color:#f2e3b3}
+body.doom-mode .btn-dark:hover{background:linear-gradient(180deg,#4a5548,#1e2417)}
+body.doom-mode .btn-outline{background:rgba(232,201,122,.08);color:#e8c97a;border-color:rgba(216,178,90,.5)}
+body.doom-mode .btn-outline:hover{background:#e8c97a;color:#141007}
+body.doom-mode .btn-ghost{color:#dfe3cf}
+body.doom-mode .btn-ghost:hover{background:rgba(232,201,122,.10)}
+body.doom-mode .btn-light{background:#e8c97a;color:#141007}
+body.doom-mode kbd{background:#141a0e;border-color:rgba(216,178,90,.35);color:#e8c97a}
+body.doom-mode .hero h1,body.doom-mode .page-hero h1,body.doom-mode .section-head h2{color:#eef0dd}
+body.doom-mode .hero-em{background:linear-gradient(180deg,#8a6d2c,#5e481a);color:#ffe9b0;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+body.doom-mode .eyebrow-pill{background:rgba(232,201,122,.08);border-color:rgba(216,178,90,.4);color:#e8c97a}
+body.doom-mode .hero-sub,body.doom-mode .section-head p,body.doom-mode .hero-meta{color:#a8b394}
+body.doom-mode .pulse-dot{background:#ffb000}
+body.doom-mode .hero-glow{background:radial-gradient(600px 300px at 50% 0%,rgba(255,176,0,.12),transparent 70%)}
+body.doom-mode .hero-demo,.body.doom-mode .hero-demo{
+  background:linear-gradient(165deg,rgba(24,29,17,.92),rgba(11,13,7,.88));
+  border-color:rgba(216,178,90,.35);
+  box-shadow:inset 0 1px 0 rgba(232,201,122,.18),0 44px 110px rgba(0,0,0,.6);
+}
+body.doom-mode .demo-titlebar{background:rgba(232,201,122,.06);border-bottom-color:rgba(216,178,90,.22)}
+body.doom-mode .demo-url{background:#0d1009;border-color:rgba(216,178,90,.3);color:#a8b394}
+body.doom-mode .demo-code{background:#0a0d07}
+body.doom-mode .demo-reply{background:rgba(255,176,0,.08);color:#cdd6b4}
+body.doom-mode .demo-step{border-color:rgba(216,178,90,.25);color:#93a07c}
+body.doom-mode .demo-step.active,body.doom-mode .demo-step.shown{color:#e8c97a;border-color:rgba(216,178,90,.5)}
+body.doom-mode . surface-card{}
+body.doom-mode .surface-card,body.doom-mode .bento-card:not(.dark),body.doom-mode .example-card,body.doom-mode .blog-card,body.doom-mode .brand-tile{
+  background:linear-gradient(165deg,rgba(28,34,20,.92),rgba(13,16,9,.88));
+  border-color:rgba(216,178,90,.28);color:#dfe3cf;
+  box-shadow:inset 0 1px 0 rgba(232,201,122,.14),0 20px 50px rgba(0,0,0,.45);
+}
+body.doom-mode .bento-card p,body.doom-mode .surface-text p,body.doom-mode .example-body p,body.doom-mode .blog-card p{color:#a8b394}
+body.doom-mode .bento-card.dark{background:linear-gradient(165deg,#2c331d,#12160c);border-color:rgba(216,178,90,.5)}
+body.doom-mode .card-link{color:#e8c97a}
+body.doom-mode .loop-section{background:#0a0d07;border-block-color:rgba(216,178,90,.25)}
+body.doom-mode .loop-step{background:#10140b;border-color:rgba(216,178,90,.3);color:#dfe3cf}
+body.doom-mode .loop-step.active{background:linear-gradient(180deg,#8a6d2c,#5e481a);border-color:rgba(232,201,122,.6);color:#ffe9b0}
+body.doom-mode .loop-panel{background:linear-gradient(165deg,rgba(24,29,17,.94),rgba(11,13,7,.9));border-color:rgba(216,178,90,.3);color:#dfe3cf}
+body.doom-mode .loop-panel p{color:#a8b394}
+body.doom-mode .loop-tools span{background:rgba(255,176,0,.10);border-color:rgba(216,178,90,.4);color:#e8c97a}
+body.doom-mode .builder-tab{background:#10140b;border-color:rgba(216,178,90,.35);color:#dfe3cf}
+body.doom-mode .builder-tab.active{background:linear-gradient(180deg,#8a6d2c,#5e481a);color:#ffe9b0;border-color:rgba(232,201,122,.6)}
+body.doom-mode .builder-panel{border-color:rgba(216,178,90,.3)}
+body.doom-mode .builder-visual{background:#050604}
+body.doom-mode .filter-chip{background:#10140b;border-color:rgba(216,178,90,.35);color:#dfe3cf}
+body.doom-mode .filter-chip.active{background:linear-gradient(180deg,#8a6d2c,#5e481a);color:#ffe9b0}
+body.doom-mode .table-wrap{border-color:rgba(216,178,90,.35)}
+body.doom-mode .compare-table th{background:#12160c;color:#e8c97a}
+body.doom-mode .compare-table td{border-bottom-color:rgba(216,178,90,.16);color:#c3c9ad}
+body.doom-mode .compare-table td:first-child{color:#eef0dd}
+body.doom-mode .cmp .cmp-self{background:rgba(255,176,0,.08)}
+body.doom-mode .faq-list summary{color:#eef0dd}
+body.doom-mode .faq-list details{border-top-color:rgba(216,178,90,.22)}
+body.doom-mode .faq-list details p{color:#a8b394}
+body.doom-mode .cta-band{background:linear-gradient(165deg,#242a18,#0e1209);border:1px solid rgba(216,178,90,.4)}
+body.doom-mode .download-band{background:linear-gradient(165deg,rgba(28,34,20,.9),rgba(13,16,9,.85));border-color:rgba(216,178,90,.3)}
+body.doom-mode .stats-band{background:#0d1009;border-color:rgba(216,178,90,.3)}
+body.doom-mode .stats-band>div{border-right-color:rgba(216,178,90,.18)}
+body.doom-mode .stats-band strong{color:#e8c97a}
+body.doom-mode .stats-band span{color:#93a07c}
+body.doom-mode .site-footer{border-top-color:rgba(216,178,90,.3);background:#050604}
+body.doom-mode .footer-grid a{color:#93a07c}
+body.doom-mode .footer-grid a:hover{color:#e8c97a}
+body.doom-mode .footer-bottom{border-top-color:rgba(216,178,90,.2)}
+body.doom-mode .modal-card{background:linear-gradient(165deg,rgba(26,31,18,.97),rgba(11,13,7,.95));color:#dfe3cf;border-color:rgba(216,178,90,.4)}
+body.doom-mode .modal-card label input,body.doom-mode .modal-card label select,body.doom-mode .modal-card label textarea,body.doom-mode #provSearch,body.doom-mode #paletteInput{
+  background:#0d1009;border-color:rgba(216,178,90,.35);color:#eef0dd;
+}
+body.doom-mode .prov-row{background:transparent;color:#dfe3cf}
+body.doom-mode .prov-row:hover{background:rgba(255,176,0,.08)}
+body.doom-mode .prov-row.sel{background:linear-gradient(180deg,#8a6d2c,#5e481a);color:#ffe9b0}
+body.doom-mode .prov-avatar.has-logo{background:#10140b;border-color:rgba(216,178,90,.4)}
+body.doom-mode .toast{background:linear-gradient(180deg,#2c331d,#12160c);border-color:rgba(216,178,90,.5);color:#ffe9b0}
+body.doom-mode .kicker{color:#8fa07a}
+/* workspace follows the mode too */
+body.doom-mode .ws{background:#070905;color:#dfe3cf}
+body.doom-mode .ws-sidebar{background:#0a0d07;border-right-color:rgba(216,178,90,.25)}
+body.doom-mode .ws-topbar{background:rgba(13,16,9,.9);border-bottom-color:rgba(216,178,90,.25)}
+body.doom-mode .prompt-box{background:linear-gradient(165deg,rgba(24,29,17,.95),rgba(11,13,7,.92));border-color:rgba(216,178,90,.4)}
+body.doom-mode #promptInput{color:#eef0dd}
+body.doom-mode .mode-tab.active{background:linear-gradient(180deg,#8a6d2c,#5e481a);color:#ffe9b0}
+body.doom-mode .seg-btn.active{background:linear-gradient(180deg,#8a6d2c,#5e481a);color:#ffe9b0}
+body.doom-mode .msg.tool .tool-card{background:#0d1009;border-color:rgba(216,178,90,.3)}
+body.doom-mode .tool-result{background:#050604;color:#cdd6b4}
+body.doom-mode .diff-line.add{background:rgba(255,176,0,.14)}
+body.doom-mode .tree-row.active{background:linear-gradient(180deg,#8a6d2c,#5e481a);color:#ffe9b0}
+body.doom-mode .session-item.active{background:linear-gradient(180deg,#8a6d2c,#5e481a)}
+body.doom-mode .ws-statusbar{background:#0a0d07;border-top-color:rgba(216,178,90,.25)}
+body.doom-mode .file-tab.active{background:#141a0e;color:#e8c97a}
+body.doom-mode .line-nums{background:#0a0d07;border-right-color:rgba(216,178,90,.2)}
+body.doom-mode .hl-k{color:#e8c97a}
+body.doom-mode .hl-s{color:#ffb000}
+body.doom-mode .hl-c{color:#6d7959}
+@media (max-width:760px){.doom-banner-inner{flex-direction:column;text-align:center}.doom-banner p{margin-inline:auto}}
