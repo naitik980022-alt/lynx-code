@@ -65,8 +65,8 @@ function observeReveals(){
 
 /* ---------- marquee ---------- */
 function renderMarquee(){
-  const featured=["openai","anthropic","google","xai","deepseek","openrouter","groq","mistral","together","fireworks","cerebras","cohere","moonshot","qwen","github","huggingface","cloudflare","perplexity","ollama","pollinations"];
-  const display={moonshot:"Kimi (Moonshot)", github:"GitHub Models", google:"Google Gemini", pollinations:"Pollinations · free"};
+  const featured=["openai","anthropic","google","xai","deepseek","openrouter","groq","mistral","together","fireworks","cerebras","cohere","moonshot","qwen","opencode-zen","huggingface","cloudflare","perplexity","ollama","pollinations"];
+  const display={moonshot:"Kimi (Moonshot)", google:"Google Gemini", pollinations:"Pollinations · free"};
   const byId={}; LYNX.providers.forEach(p=>{ byId[p.id]=p; });
   const item=(id)=>{
     const p=byId[id]; if(!p) return "";
@@ -226,6 +226,35 @@ function renderDocLogos(){
   const g=$("#docProviderLogos"); if(!g) return;
   g.innerHTML=LYNX.providers.filter(p=>!p.extended).map(p=>'<span class="doc-logo-tile"><img src="'+(p.id==="lynx-local"?"assets/lynx-icon.svg":"assets/providers/"+p.id+".png")+'" alt="'+esc(p.name)+' logo" loading="lazy" onerror="this.parentNode.classList.add(\'no-logo\')"><small>'+esc(p.name)+'</small></span>').join("");
 }
+/* ---------- DOOM CODE mode toggle ---------- */
+const DOOM_KEY = "lynx.doomMode.v1";
+function applyDoomMode(on, announce){
+  document.body.classList.toggle("doom-mode", on);
+  try { localStorage.setItem(DOOM_KEY, on ? "1" : "0"); } catch(e){}
+  const stateEl = $("#doomToggleState"), textEl = $("#doomToggleText"), btn = $("#doomToggle");
+  if (stateEl) stateEl.textContent = on ? "ON" : "OFF";
+  if (textEl) textEl.textContent = on ? "LYNX CODE" : "DOOM CODE";
+  if (btn) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.title = on ? "Switch back to Lynx Code" : "Switch to DOOM CODE mode"; }
+  document.querySelectorAll(".brand-name").forEach(el => {
+    el.innerHTML = on ? 'DOOM<em>CODE</em>' : 'Lynx<em>Code</em>';
+  });
+  document.querySelectorAll(".brand-mark svg").forEach(svg => {
+    const use = svg.querySelector("use");
+    if (use) use.setAttribute("href", on ? "#doom-mask" : "#lynx-icon");
+  });
+  document.title = on ? "DOOM CODE — Avengers: Doomsday mode" : "Lynx Code — The agent-first coding workspace in your browser";
+  if (announce) toast(on ? "☠ DOOM CODE mode engaged. Fear nothing — code everything." : "Back to Lynx Code.");
+}
+function initDoomToggle(){
+  let saved = null;
+  try { saved = localStorage.getItem(DOOM_KEY); } catch(e){}
+  if (saved === "1") applyDoomMode(true, false);
+  const flip = () => applyDoomMode(!document.body.classList.contains("doom-mode"), true);
+  const btn = $("#doomToggle");
+  if (btn) btn.onclick = flip;
+  $$(".js-doom-toggle").forEach(b => b.onclick = () => { $("#mobileMenu")?.classList.remove("open"); flip(); });
+}
+
 /* ---------- Fire page: ember canvas + live dictation demo ---------- */
 function initFireEmbers(){
   const cv=$("#fireEmbers"); if(!cv) return;
@@ -412,7 +441,7 @@ function boot(){
     if(mode!=="code" && code) code.style.gridColumn="";
     if(mode!=="preview" && chat) chat.style.gridColumn="";
   });
-  initFirePage(); initFireEmbers();
+  initFirePage(); initFireEmbers(); initDoomToggle();
   bindModals();
   initLiquidNav();
   applyRoute(false);
